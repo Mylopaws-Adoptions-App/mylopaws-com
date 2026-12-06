@@ -749,6 +749,9 @@ a.card:hover .more .arrow { transform: translateX(4px); }
 .co-card input:not([type='checkbox']):not([type='file']) { font: inherit; font-size: 1rem; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 10px; color: var(--ink); background: #fff; width: 100%; } .co-card input:focus { outline: 0; border-color: var(--mag); box-shadow: 0 0 0 4px rgba(104, 25, 71, .1); }
 .co-card .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .co-card.rxbox { background: var(--sun-50); border-color: #f0e2a0; }
+.sum .cp-row { display: flex; gap: 8px; } .sum .cp-row input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .04em; } .sum .cp-row .btn { padding: 10px 16px; font-size: .88rem; }
+.sum .cp-on { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .86rem; background: var(--mint-50, #eafaf7); color: #0b6b5c; border-radius: 10px; padding: 9px 12px; }
+.sum .cp-toggle { justify-self: start; font-size: .86rem; } .sum .cp-err { margin: -4px 0 0; color: #b42318; font-size: .82rem; }
 .file { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 10px; border: 1.5px dashed var(--mag); color: var(--mag) !important; font-size: .9rem !important; cursor: pointer; background: #fff; } .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .seg button { all: unset; cursor: pointer; box-sizing: border-box; display: grid; gap: 2px; padding: 12px; border: 1.5px solid var(--line-2); border-radius: 12px; } .seg button[aria-checked='true'] { border-color: var(--mag); background: var(--mag-50); } .seg small { color: var(--muted); font-size: .76rem; }
 .sum > div { display: flex; justify-content: space-between; font-size: .92rem; } .sum .tot { font-size: 1.15rem; font-weight: 800; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }

@@ -27,6 +27,11 @@ export function CartView() {
   const [consent, setConsent] = useState(false);
   const [rx, setRx] = useState<{ id: string; name: string } | null>(null);
   const [rxBusy, setRxBusy] = useState(false);
+  const [coupon, setCoupon] = useState<{ code: string; kind: string; label: string } | null>(null);
+  const [cpText, setCpText] = useState('');
+  const [cpErr, setCpErr] = useState('');
+  const [cpBusy, setCpBusy] = useState(false);
+  const [cpOpen, setCpOpen] = useState(false);
   const started = useRef(false);
   const viewed = useRef(false);
   const sid = useRef('');
@@ -35,7 +40,32 @@ export function CartView() {
     try { sid.current = sessionStorage.getItem('mp_sid') ?? crypto.randomUUID(); sessionStorage.setItem('mp_sid', sid.current); } catch { sid.current = crypto.randomUUID(); }
     try { const s = JSON.parse(localStorage.getItem('mp_cust') ?? '{}'); if (s && typeof s === 'object') setF((x) => ({ ...x, name: s.name ?? '', phone: s.phone ?? '', email: s.email ?? '', line1: s.line1 ?? '', landmark: s.landmark ?? '', pincode: s.pincode ?? '' })); } catch { /* ignore */ }
     shopApi<Cfg>('config').then(setCfg).catch(() => {});
+    // a coupon from a link (?coupon=CODE) or applied earlier in this visit
+    let code = '';
+    try { code = new URLSearchParams(window.location.search).get('coupon') ?? sessionStorage.getItem('mp_coupon') ?? ''; } catch { /* ignore */ }
+    if (code) { setCpOpen(true); setCpText(code.toUpperCase()); void applyCoupon(code); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  async function applyCoupon(raw: string) {
+    const code = raw.trim();
+    if (!code) return setCpErr('Please enter a coupon code');
+    setCpBusy(true); setCpErr('');
+    try {
+      const c = await shopApi<{ code: string; kind: string; label: string }>('coupon', { code });
+      setCoupon(c); setCpText(c.code);
+      try { sessionStorage.setItem('mp_coupon', c.code); } catch { /* ignore */ }
+      track('coupon_applied', { coupon: c.code });
+    } catch (e) {
+      setCoupon(null);
+      setCpErr(e instanceof ShopApiError ? e.message : 'Could not check the code. Please try again.');
+      try { sessionStorage.removeItem('mp_coupon'); } catch { /* ignore */ }
+    } finally { setCpBusy(false); }
+  }
+  function removeCoupon() {
+    setCoupon(null); setCpText(''); setCpErr('');
+    try { sessionStorage.removeItem('mp_coupon'); } catch { /* ignore */ }
+  }
 
   const payload = useMemo(() => lines.map((l) => (l.bundle ? { bundle: l.bundle, qty: l.qty } : { handle: l.handle, qty: l.qty })), [lines]);
   const sig = JSON.stringify(payload);
@@ -68,7 +98,9 @@ export function CartView() {
   const needsRx = quote?.needs_rx ?? lines.some((l) => l.rx);
   const subtotal = quote?.subtotal ?? lines.reduce((s, l) => s + l.price * l.qty, 0);
   const freeMin = cfg?.delivery.free_min ?? FREE_DELIVERY_MIN;
-  const fee = fulfil === 'delivery' && subtotal > 0 && subtotal < freeMin ? (cfg?.delivery.fee ?? DELIVERY_FEE) : 0;
+  const baseFee = fulfil === 'delivery' && subtotal > 0 && subtotal < freeMin ? (cfg?.delivery.fee ?? DELIVERY_FEE) : 0;
+  const freeShip = coupon?.kind === 'free_delivery';
+  const fee = freeShip ? 0 : baseFee;
   const total = Math.round((subtotal + fee) * 100) / 100;
   const gap = Math.max(0, freeMin - subtotal);
   const unavailable = quote?.lines.filter((l) => !l.in_stock || l.vaccine).map((l) => l.handle) ?? [];
@@ -112,7 +144,7 @@ export function CartView() {
     try {
       const a = attribution();
       const o = await shopApi<{ order_id: string; order_number: number; razorpay_order_id: string; key_id: string; amount_paise: number; amount: number; prefill: Record<string, string>; promised_label: string | null; items: { id: string; name: string; price: number; qty: number; category: string }[]; subtotal: number; delivery_fee: number }>('checkout', {
-        name: f.name, phone: phone10, email: f.email, fulfilment: fulfil, address: { line1: f.line1, landmark: f.landmark, pincode: f.pincode }, items: payload, rx_id: rx?.id,
+        name: f.name, phone: phone10, email: f.email, fulfilment: fulfil, address: { line1: f.line1, landmark: f.landmark, pincode: f.pincode }, items: payload, rx_id: rx?.id, coupon: coupon?.code,
         sid: sid.current, utm: a.utm, gclid: a.gclid, fbp: a.fbp, fbc: a.fbc, marketing_consent: consent,
       });
       try { localStorage.setItem('mp_cust', JSON.stringify(f)); } catch { /* ignore */ }
@@ -138,6 +170,7 @@ export function CartView() {
     } catch (e) {
       setBusy(false);
       if (e instanceof ShopApiError && e.code === 'out_of_stock') setNotice(e.message);
+      if (e instanceof ShopApiError && e.code === 'bad_coupon') { removeCoupon(); setCpOpen(true); }
       setErr(e instanceof ShopApiError || e instanceof Error ? e.message : 'Something went wrong. Please try again.');
     }
   };
@@ -158,9 +191,9 @@ export function CartView() {
       <section aria-label="Your items">
         <h2 className="cart-h">Your cart</h2>
         {notice && <div className="notice" role="status">{notice}</div>}
-        <div className={`fd-bar${gap === 0 ? ' ok' : ''}`}>
-          {gap > 0 ? <>Add <b>{inr(gap)}</b> more for <b>free delivery</b></> : <>You have <b>free delivery</b></>}
-          <span className="fd-track" aria-hidden="true"><span style={{ width: `${Math.min(100, (subtotal / freeMin) * 100)}%` }} /></span>
+        <div className={`fd-bar${gap === 0 || freeShip ? ' ok' : ''}`}>
+          {freeShip ? <>Coupon <b>{coupon!.code}</b>: you have <b>free delivery</b></> : gap > 0 ? <>Add <b>{inr(gap)}</b> more for <b>free delivery</b></> : <>You have <b>free delivery</b></>}
+          <span className="fd-track" aria-hidden="true"><span style={{ width: `${freeShip ? 100 : Math.min(100, (subtotal / freeMin) * 100)}%` }} /></span>
         </div>
         <ul className="cart-lines">
           {lines.map((l) => {
@@ -221,7 +254,18 @@ export function CartView() {
         )}
         <div className="co-card sum">
           <div><span>Subtotal</span><b>{inr(subtotal)}</b></div>
-          <div><span>Delivery</span><b>{fulfil === 'pickup' ? 'Free (pickup)' : fee ? inr(fee) : 'Free'}</b></div>
+          <div><span>Delivery</span><b>{fulfil === 'pickup' ? 'Free (pickup)' : fee ? inr(fee) : baseFee && freeShip ? <><s className="muted">{inr(baseFee)}</s> Free</> : 'Free'}</b></div>
+          {coupon ? (
+            <div className="cp-on"><span>✓ <b>{coupon.code}</b> applied: {coupon.label.toLowerCase()}</span><button type="button" className="linkbtn" onClick={removeCoupon}>Remove</button></div>
+          ) : !cpOpen ? (
+            <button type="button" className="linkbtn cp-toggle" onClick={() => setCpOpen(true)}>Have a coupon code?</button>
+          ) : (
+            <form className="cp-row" onSubmit={(e) => { e.preventDefault(); void applyCoupon(cpText); }}>
+              <input aria-label="Coupon code" placeholder="Coupon code" autoCapitalize="characters" autoComplete="off" value={cpText} onChange={(e) => { setCpText(e.target.value.toUpperCase()); setCpErr(''); }} />
+              <button type="submit" className="btn btn-ghost" disabled={cpBusy}>{cpBusy ? '...' : 'Apply'}</button>
+            </form>
+          )}
+          {cpErr && <p className="cp-err" role="alert">{cpErr}</p>}
           <div className="tot"><span>Total</span><b>{inr(total)}</b></div>
           <label className="chk"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> Send me offers and reminders on WhatsApp (optional)</label>
           {err && <div className="err-box" role="alert">{err}</div>}
