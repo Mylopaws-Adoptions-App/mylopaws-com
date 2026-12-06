@@ -1,7 +1,7 @@
 ---
 title: "Hamsters as Pets in India: Types, Food, Lifespan and Care"
-seoTitle: "Hamster Care Guide India: Types, Food & Lifespan"
-description: "Syrian, Roborovski or dwarf? A complete hamster guide for Indian homes — types, safe and unsafe foods, lifespan, cage setup and Bangalore heat tips."
+seoTitle: "Hamster as a Pet in India: Best Types, Food & Lifespan"
+description: "Thinking of a pet hamster in India? Which type suits you (Syrian or dwarf), what they eat and never eat, how long they live, cage setup and summer heat safety."
 excerpt: "Choosing the right hamster, setting up a proper home, what to feed (and never feed), how long they live, and keeping them safe in Indian summers."
 date: 2026-11-05
 updated: 2026-11-16

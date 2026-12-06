@@ -1,7 +1,7 @@
 ---
 title: "Puppy Vaccination Schedule in India — What, When, and Why It Matters"
-seoTitle: "Puppy Vaccination Schedule in India: What, When & Why"
-description: "Your puppy's vaccination schedule isn't optional — it's the difference between a healthy dog and a serious illness. Here's the India-specific schedule."
+seoTitle: "Puppy Vaccination Schedule India: Chart, Ages & Cost (2026)"
+description: "The puppy vaccination chart for India: DHPPi at 6–8 weeks, boosters at 10–12 weeks, rabies at 12–16 weeks, then yearly. Plus deworming and typical costs."
 excerpt: "The complete India-specific puppy vaccination schedule — what to vaccinate against, when, why each vaccine matters, and the mistakes Bangalore pet parents make."
 date: 2026-10-23
 updated: 2026-10-27

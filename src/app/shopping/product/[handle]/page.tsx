@@ -1,14 +1,36 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 import { CtaBand, JsonLd, PageHero } from '@/components/Blocks';
 import { Gallery } from '@/components/shop/Gallery';
 import { ProductBuy } from '@/components/shop/ProductBuy';
 import { ProductCard } from '@/components/shop/ProductCard';
-import { absUrl, allProducts, imagesOf, productDescription, inr, isRx, mrp, productPath, sell, shopLink, toCard, isClothing, sizeRank, listable, vetLink, CONCERNS } from '@/lib/shop';
+import { absUrl, allProducts, slugify, imagesOf, productDescription, inr, isRx, mrp, productPath, sell, shopLink, toCard, isClothing, sizeRank, listable, vetLink, CONCERNS } from '@/lib/shop';
 import { breadcrumbSchema, meta } from '@/lib/seo';
 import { CONTACT, SITE } from '@/lib/site';
 
 export const revalidate = 900;
+
+// Old or delisted product URLs (renamed handles from the Shopify era, products taken off the shop) used to 404 and lose
+// their Google ranking. Send them to the closest live product instead; failing that, the brand's page or the shop.
+const STOP = new Set(['ml', 'g', 'kg', 'l', 'mg', 'and', 'for', 'with', 'the', 'of', 'dogs', 'dog', 'cats', 'cat', 'pet', 'pets', 'tablets', 'tablet', 'tabs', 'capsules', 'chews', 'pack', 'x']);
+const toks = (h: string) => h.toLowerCase().split('-').filter((t) => t && !STOP.has(t) && !/^\d+(mg|ml|g|kg)?$/.test(t));
+function closest(handle: string, all: Awaited<ReturnType<typeof allProducts>>): string {
+  const want = toks(handle);
+  if (want.length) {
+    let best: { h: string; s: number } | null = null;
+    for (const x of all) {
+      const have = new Set([...toks(x.handle), ...toks(x.family ?? '')]);
+      if (!have.has(want[0])) continue; // same product name / brand word first
+      const s = want.filter((t) => have.has(t)).length / want.length;
+      if (s >= 0.5 && (!best || s > best.s)) best = { h: x.handle, s };
+    }
+    if (best) return productPath(best.h);
+    const brand = all.find((x) => x.brand && toks(slugify(x.brand))[0] === want[0])?.brand;
+    // brand pages exist only for brands with 2+ live products (see shop-core collections)
+    if (brand && all.filter((x) => x.brand === brand).length >= 2) return `/shopping/collections/brand-${slugify(brand)}/`;
+  }
+  return '/shopping/';
+}
 type Params = { handle: string };
 
 export async function generateStaticParams(): Promise<Params[]> {
@@ -32,7 +54,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const { handle } = await params;
   const all = await allProducts();
   const p = all.find((x) => x.handle === handle);
-  if (!p) notFound();
+  if (!p) permanentRedirect(closest(handle, all));
   const rx = isRx(p);
   const price = sell(p), m = mrp(p);
   const images = imagesOf(p);

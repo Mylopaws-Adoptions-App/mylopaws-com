@@ -1,6 +1,6 @@
 ---
 title: "Golden Retriever in India: Types, Best Food and Care Guide"
-seoTitle: "Golden Retriever Guide India: Types, Food & Care"
+seoTitle: "Golden Retriever in India: Types, Best Food & Care Guide"
 description: "British, American or Canadian? Golden Retriever types explained, plus the right food for puppies and adults, grooming, health risks and Bangalore tips."
 excerpt: "The three Golden Retriever types, what to feed at every age, why keeping them lean adds years, grooming that prevents hot spots, and the health risks to know."
 date: 2026-11-05

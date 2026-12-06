@@ -52,6 +52,16 @@ const nextConfig = {
       { source: '/category/:cat/feed/', destination: '/category/:cat/', permanent: true },
       { source: '/:slug/feed/', destination: '/:slug/', permanent: true },
       { source: '/donations/:path*', destination: '/', permanent: true },
+      // leftovers from the old WordPress / WooCommerce / Shopify shop
+      { source: '/products/:handle', destination: '/shopping/product/:handle/', permanent: true },
+      { source: '/product/:handle', destination: '/shopping/product/:handle/', permanent: true },
+      { source: '/product-category/:path*', destination: '/shopping/', permanent: true },
+      { source: '/collections/:path*', destination: '/shopping/', permanent: true },
+      { source: '/shop', destination: '/shopping/', permanent: true },
+      { source: '/shop/', destination: '/shopping/', permanent: true },
+      { source: '/cart/', destination: '/shopping/cart/', permanent: true },
+      { source: '/checkout/:path*', destination: '/shopping/cart/', permanent: true },
+      { source: '/my-account/:path*', destination: '/shopping/', permanent: true },
       { source: '/wp-content/:path*', destination: '/', permanent: false },
     ];
   },
