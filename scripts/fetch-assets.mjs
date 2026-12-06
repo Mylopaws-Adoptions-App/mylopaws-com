@@ -44,6 +44,10 @@ for (const [slug, file] of Object.entries(LOGO)) {
 // Blog hero photos: self-hosted so they never depend on a hotlink. Each entry lists candidate
 // URLs tried in order (the Unsplash download endpoint follows redirects to the real file).
 const BLOG = {
+  'stray-dog-laws-india': [
+    'https://images.unsplash.com/photo-1575728762570-ddad36532592?fm=jpg&q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0',
+    'https://unsplash.com/photos/Mr7_jB38Ao4/download?force=true&w=1600',
+  ],
   'flying-with-pets-bangalore': [
     'https://unsplash.com/photos/5DzV0RnpUlA/download?force=true&w=1600',
     'https://images.unsplash.com/photo-1696875135742-c3044510c9e2?fm=jpg&q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0',
