@@ -190,7 +190,7 @@ Rights come with responsibilities, and most society disputes start when these ar
 - **Pick up after your dog**, every time.
 - Keep **vaccinations up to date**, especially rabies — see our [puppy vaccination schedule](/puppy-vaccination-schedule-india-bangalore/).
 - **Manage barking** and keep your dog from frightening residents or children.
-- **You are responsible if your dog bites.** The Karnataka High Court has refused to quash criminal proceedings against an owner whose pet bit a woman on the face.
+- **You are responsible if your dog bites.** In July 2026, the Karnataka High Court declined to interfere with a case under BNS Section 291 (negligent conduct with an animal) against a Bengaluru owner whose pet bit a woman on the face, saying owners "cannot avoid liability if they fail to restrain their dogs".
 
 ## Dog bites: who is responsible?
 
