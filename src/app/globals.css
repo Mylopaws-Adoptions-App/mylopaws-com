@@ -762,3 +762,31 @@ a.card:hover .more .arrow { transform: translateX(4px); }
 .track { display: flex; list-style: none; margin: 0; padding: 0; gap: 4px; } .track li { flex: 1; display: grid; gap: 8px; justify-items: center; text-align: center; font-size: .74rem; font-weight: 700; color: var(--muted); } .track li span { width: 14px; height: 14px; border-radius: 50%; background: var(--line-2); } .track li.done { color: var(--leaf-ink); } .track li.done span { background: var(--leaf); }
 
 .pickup { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--bg-soft); display: grid; gap: 2px; font-size: .88rem; } .pickup b { color: var(--ink); } .pickup address { font-style: normal; color: var(--muted); } .pickup a { font-weight: 700; text-decoration: underline; }
+
+/* ── Adoption Kits + e-book (Dec 2026) ── */
+.kit-trust { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kit-trust li { display: grid; gap: 2px; padding: 16px 18px; border-radius: var(--radius-sm); background: var(--mag-50); }
+.kit-trust b { color: var(--mag); font-size: 1rem; } .kit-trust span { font-size: .86rem; color: var(--muted); }
+@media (max-width: 760px) { .kit-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kit-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+@media (max-width: 860px) { .kit-row { grid-template-columns: 1fr; } }
+.kit-img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); background: #fff; display: block; }
+.kit-sec h2 { margin-top: 0; }
+.kb { display: grid; gap: 14px; margin: 18px 0 22px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+.kb-sizes { display: grid; gap: 8px; } .kb-hint { margin: 0; }
+.kb-row { display: flex; flex-wrap: wrap; gap: 10px; } .kb-row .btn { flex: 1 1 160px; justify-content: center; }
+.kit-inside h3 { margin: 6px 0 12px; } .kit-inside .ticks { margin-bottom: 12px; } .kit-inside .tag { margin-left: 8px; vertical-align: middle; }
+.kit-inside .ticks.bonus li { font-weight: 700; color: var(--mag); }
+.kit-sizes { margin: 6px 0 14px; } .kit-sizes dl { margin: 6px 0 0; display: grid; gap: 6px; }
+.kit-sizes dl > div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; font-size: .92rem; } .kit-sizes dt { font-weight: 800; color: var(--ink); } .kit-sizes dd { margin: 0; }
+.save-box { margin-top: 18px; padding: 18px 20px; border-radius: var(--radius-sm); background: var(--sun-50); border: 1px solid #f3e3a0; display: grid; gap: 6px; font-size: .94rem; }
+.save-box > div { display: flex; justify-content: space-between; gap: 12px; } .save-box .tot { border-top: 1px dashed #e2cf80; padding-top: 8px; font-size: 1.05rem; }
+.save-box .tot b { color: var(--mag); } .save-line { margin: 4px 0 0; color: var(--sun-ink); }
+.breed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-top: 14px; }
+.breed-card { display: grid; gap: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); background-image: none; transition: box-shadow .2s, transform .2s; }
+.breed-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); color: var(--ink); }
+.breed-card img { width: 100%; height: auto; border-radius: 10px; } .breed-card b { font-size: .95rem; line-height: 1.3; } .breed-card small { color: var(--muted); }
+.ebook-box { border: 2px solid var(--leaf); } .ebook-box .btn { margin: 6px 0; }
+.kit-parts { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+.kitstrip { background: linear-gradient(120deg, var(--mag) 0%, #8a2a62 100%); }
+@media (max-width: 860px) { .kit-sec .kit-row > div:first-child { order: 2; } }

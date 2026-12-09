@@ -4,6 +4,7 @@ import { THERAPIES } from '@/lib/therapies';
 import { TRAVEL } from '@/lib/travel';
 import { allPosts, CATEGORIES } from '@/lib/posts';
 import { allProducts, collections, isRx, productPath, sell } from '@/lib/shop';
+import { BREEDS, EBOOK_PAGE, KIT_PAGE, breedPath } from '@/lib/kits';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await allProducts();
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u('/travel/', 0.9), u('/dermacare/', 0.9), u('/homes/', 0.8), u('/shopping/', 0.7),
     ...TRAVEL.map((t) => u(`/${t.slug}/`, 0.8)),
     ...THERAPIES.map((t) => u(`/${t.slug}/`, 0.8)),
+    u(KIT_PAGE, 0.8, new Date('2026-12-09')), ...BREEDS.map((b) => u(breedPath(b), 0.7, new Date('2026-12-09'))), u(EBOOK_PAGE, 0.7, new Date('2026-12-09')),
     ...collections(products).map((c) => u(`/shopping/collections/${c.slug}/`, 0.6)),
     ...products.filter((p) => !isRx(p) && sell(p)).map((p) => u(productPath(p.handle), 0.5)),
     u('/pawprints/', 0.7),

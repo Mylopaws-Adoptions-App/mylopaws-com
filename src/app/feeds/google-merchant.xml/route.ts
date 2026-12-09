@@ -36,6 +36,8 @@ export async function GET() {
       `<g:product_type>${esc(p.feed_product_type || 'Pet Supplies')}</g:product_type>`,
       ...(p.family ? [`<g:item_group_id>${esc(p.family.slice(0, 50))}</g:item_group_id>`] : []),
       ...(p.category === 'Dog Clothing' && p.variant_label ? [`<g:size>${esc(p.variant_label)}</g:size>`] : []),
+      // Adoption Kits: a bundle that ships free across India (overrides the Bangalore delivery rules in Merchant Center)
+      ...(p.category === 'Adoption Kits' ? ['<g:is_bundle>yes</g:is_bundle>', ...(p.variant_label ? [`<g:size>${esc(p.variant_label)}</g:size>`] : []), '<g:shipping><g:country>IN</g:country><g:service>Free courier</g:service><g:price>0.00 INR</g:price></g:shipping>'] : []),
       ...(p.color ? [`<g:color>${esc(p.color)}</g:color>`] : []),
       ...(p.pack_size ? [`<g:product_detail><g:attribute_name>Pack size</g:attribute_name><g:attribute_value>${esc(p.pack_size)}</g:attribute_value></g:product_detail>`] : []),
       '</item>',

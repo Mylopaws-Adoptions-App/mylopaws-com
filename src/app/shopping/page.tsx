@@ -32,8 +32,10 @@ export default async function ShoppingPage() {
   const byHandle = new Map(items.map((p) => [p.handle, p]));
   const cards = listable(items).map(toCard);
   const wear = listable(items).filter((p) => isClothing(p.category) && sell(p)).slice(0, 8);
-  const picks = items.filter((p) => p.featured && sell(p)).slice(0, 8);
-  const best = items.filter((p) => p.bestseller && sell(p) && !picks.includes(p)).slice(0, 8);
+  const kitish = (p: { category: string | null }) => p.category === 'Adoption Kits' || p.category === 'Books & Guides';
+  const picks = items.filter((p) => p.featured && sell(p) && !kitish(p)).slice(0, 8);
+  const best = items.filter((p) => p.bestseller && sell(p) && !picks.includes(p) && !kitish(p)).slice(0, 8);
+  const kitFrom = Math.min(...items.filter((p) => p.category === 'Adoption Kits').map((p) => sell(p) ?? Infinity));
   const conCount = new Map<string, number>();
   for (const p of items) for (const c of p.concerns ?? []) if (CONCERNS[c]) conCount.set(c, (conCount.get(c) ?? 0) + 1);
   const concernCounts = [...conCount.entries()].sort((a, b) => b[1] - a[1]);
@@ -70,6 +72,15 @@ export default async function ShoppingPage() {
           <div><b>Secure checkout</b><span>UPI, cards, netbanking via Razorpay</span></div>
         </div>
       </section>
+
+      {Number.isFinite(kitFrom) && (
+        <section className="section tight">
+          <div className="wrap vetstrip kitstrip">
+            <div><h2>Just adopted a dog?</h2><p>Our Adoption Kits have everything for the first 30 days: food, treats, grooming, a collar and leash, our Pawprints of Love e-book and a free vet consult. From ₹{kitFrom.toLocaleString('en-IN')}, free delivery across India.</p></div>
+            <Link className="btn btn-yellow" href="/shopping/adoption-kit/">See the Adoption Kits</Link>
+          </div>
+        </section>
+      )}
 
       <section className="section tight">
         <div className="wrap">

@@ -23,7 +23,7 @@ export function CartView() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [fulfil, setFulfil] = useState<Fulfil>('delivery');
-  const [f, setF] = useState({ name: '', phone: '', email: '', line1: '', landmark: '', pincode: '' });
+  const [f, setF] = useState({ name: '', phone: '', email: '', line1: '', landmark: '', pincode: '', city: '', state: '' });
   const [consent, setConsent] = useState(false);
   const [rx, setRx] = useState<{ id: string; name: string } | null>(null);
   const [rxBusy, setRxBusy] = useState(false);
@@ -38,7 +38,7 @@ export function CartView() {
 
   useEffect(() => {
     try { sid.current = sessionStorage.getItem('mp_sid') ?? crypto.randomUUID(); sessionStorage.setItem('mp_sid', sid.current); } catch { sid.current = crypto.randomUUID(); }
-    try { const s = JSON.parse(localStorage.getItem('mp_cust') ?? '{}'); if (s && typeof s === 'object') setF((x) => ({ ...x, name: s.name ?? '', phone: s.phone ?? '', email: s.email ?? '', line1: s.line1 ?? '', landmark: s.landmark ?? '', pincode: s.pincode ?? '' })); } catch { /* ignore */ }
+    try { const s = JSON.parse(localStorage.getItem('mp_cust') ?? '{}'); if (s && typeof s === 'object') setF((x) => ({ ...x, name: s.name ?? '', phone: s.phone ?? '', email: s.email ?? '', line1: s.line1 ?? '', landmark: s.landmark ?? '', pincode: s.pincode ?? '', city: s.city ?? '', state: s.state ?? '' })); } catch { /* ignore */ }
     shopApi<Cfg>('config').then(setCfg).catch(() => {});
     // a coupon from a link (?coupon=CODE) or applied earlier in this visit
     let code = '';
@@ -98,11 +98,17 @@ export function CartView() {
   const needsRx = quote?.needs_rx ?? lines.some((l) => l.rx);
   const subtotal = quote?.subtotal ?? lines.reduce((s, l) => s + l.price * l.qty, 0);
   const freeMin = cfg?.delivery.free_min ?? FREE_DELIVERY_MIN;
-  const baseFee = fulfil === 'delivery' && subtotal > 0 && subtotal < freeMin ? (cfg?.delivery.fee ?? DELIVERY_FEE) : 0;
+  // e-book only: nothing to ship. Adoption Kits: free delivery across India (the server quote is authoritative).
+  const digitalOnly = quote?.digital_only ?? (lines.length > 0 && lines.every((l) => l.category === 'Books & Guides'));
+  const hasKit = quote?.has_kit ?? lines.some((l) => l.category === 'Adoption Kits');
+  const allIndia = quote?.all_india ?? (lines.length > 0 && lines.every((l) => l.category === 'Adoption Kits' || l.category === 'Books & Guides'));
+  const blrPin = /^56\d{4}$/.test(f.pincode.trim());
+  const ful: Fulfil | 'digital' = digitalOnly ? 'digital' : allIndia && !blrPin && f.pincode.trim().length === 6 ? 'delivery' : fulfil;
+  const baseFee = ful !== 'delivery' ? 0 : quote ? quote.delivery_fee : (!hasKit && subtotal > 0 && subtotal < freeMin ? (cfg?.delivery.fee ?? DELIVERY_FEE) : 0);
   const freeShip = coupon?.kind === 'free_delivery';
   const fee = freeShip ? 0 : baseFee;
   const total = Math.round((subtotal + fee) * 100) / 100;
-  const gap = Math.max(0, freeMin - subtotal);
+  const gap = hasKit || digitalOnly ? 0 : quote ? quote.free_delivery_gap : Math.max(0, freeMin - subtotal);
   const unavailable = quote?.lines.filter((l) => !l.in_stock || l.vaccine).map((l) => l.handle) ?? [];
 
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF((x) => ({ ...x, [k]: e.target.value }));
@@ -135,16 +141,21 @@ export function CartView() {
     if (busy) return;
     if (f.name.trim().length < 2) return setErr('Please enter your name.');
     if (!phoneOk) return setErr('Please enter a valid 10-digit mobile number.');
-    if (fulfil === 'delivery') {
+    if (ful === 'delivery') {
       if (f.line1.trim().length < 8) return setErr('Please enter your full delivery address.');
-      if (!/^5[6]\d{4}$/.test(f.pincode.trim())) return setErr('We deliver within Bangalore only. Please check the pincode (560xxx).');
+      if (allIndia) {
+        if (!/^[1-9]\d{5}$/.test(f.pincode.trim())) return setErr('Please enter a valid 6-digit pincode.');
+        if (!blrPin && f.city.trim().length < 2) return setErr('Please enter your city.');
+      } else if (!blrPin) {
+        return setErr(hasKit ? 'Outside Bangalore we can ship the Adoption Kits and the e-book only. Please remove the other items, or order them separately.' : 'We deliver within Bangalore only. Please check the pincode (560xxx).');
+      }
     }
     if (needsRx && !rx) return setErr('Please upload your vet prescription before paying.');
     setBusy(true);
     try {
       const a = attribution();
       const o = await shopApi<{ order_id: string; order_number: number; razorpay_order_id: string; key_id: string; amount_paise: number; amount: number; prefill: Record<string, string>; promised_label: string | null; items: { id: string; name: string; price: number; qty: number; category: string }[]; subtotal: number; delivery_fee: number }>('checkout', {
-        name: f.name, phone: phone10, email: f.email, fulfilment: fulfil, address: { line1: f.line1, landmark: f.landmark, pincode: f.pincode }, items: payload, rx_id: rx?.id, coupon: coupon?.code,
+        name: f.name, phone: phone10, email: f.email, fulfilment: ful, address: ful === 'delivery' ? { line1: f.line1, landmark: f.landmark, pincode: f.pincode, city: f.city, state: f.state } : {}, items: payload, rx_id: rx?.id, coupon: coupon?.code,
         sid: sid.current, utm: a.utm, gclid: a.gclid, fbp: a.fbp, fbc: a.fbc, marketing_consent: consent,
       });
       try { localStorage.setItem('mp_cust', JSON.stringify(f)); } catch { /* ignore */ }
@@ -192,8 +203,8 @@ export function CartView() {
         <h2 className="cart-h">Your cart</h2>
         {notice && <div className="notice" role="status">{notice}</div>}
         <div className={`fd-bar${gap === 0 || freeShip ? ' ok' : ''}`}>
-          {freeShip ? <>Coupon <b>{coupon!.code}</b>: you have <b>free delivery</b></> : gap > 0 ? <>Add <b>{inr(gap)}</b> more for <b>free delivery</b></> : <>You have <b>free delivery</b></>}
-          <span className="fd-track" aria-hidden="true"><span style={{ width: `${freeShip ? 100 : Math.min(100, (subtotal / freeMin) * 100)}%` }} /></span>
+          {digitalOnly ? <span>E-book: <b>instant download</b> after payment, nothing to ship</span> : hasKit ? <span>Your Adoption Kit ships <b>free</b>, anywhere in India</span> : freeShip ? <span>Coupon <b>{coupon!.code}</b>: you have <b>free delivery</b></span> : gap > 0 ? <span>Add <b>{inr(gap)}</b> more for <b>free delivery</b></span> : <span>You have <b>free delivery</b></span>}
+          <span className="fd-track" aria-hidden="true"><span style={{ width: `${freeShip || hasKit || digitalOnly ? 100 : Math.min(100, (subtotal / freeMin) * 100)}%` }} /></span>
         </div>
         <ul className="cart-lines">
           {lines.map((l) => {
@@ -227,8 +238,15 @@ export function CartView() {
           <label>Mobile number (we update you on WhatsApp)<input inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile" value={f.phone} onChange={set('phone')} /></label>
           <label>Email (optional)<input type="email" autoComplete="email" value={f.email} onChange={set('email')} /></label>
         </div>
+        {digitalOnly ? (
+          <div className="co-card">
+            <h3>Delivery</h3>
+            <p className="ok-line">✓ Instant download. Your e-book link appears on the next page right after payment, and we send it on WhatsApp{f.email ? ' and email' : ''} too.</p>
+          </div>
+        ) : (
         <div className="co-card">
           <h3>Delivery</h3>
+          {allIndia && <p className="muted small">{hasKit ? 'Adoption Kits ship free across India by courier.' : 'We ship across India.'} Bangalore orders can also pick up from our HSR Layout store.</p>}
           <div className="seg" role="radiogroup" aria-label="Delivery or pickup">
             <button type="button" role="radio" aria-checked={fulfil === 'delivery'} onClick={() => setFulfil('delivery')}><b>Deliver to me</b><small>{cfg ? `Arrives ${cfg.next_run_label}, ${cfg.delivery.window}` : 'Arrives in 1–3 days by Delhivery'}</small></button>
             {(cfg?.delivery.pickup_enabled ?? true) && <button type="button" role="radio" aria-checked={fulfil === 'pickup'} onClick={() => { setFulfil('pickup'); track('pickup_selected'); }}><b>Free pickup</b><small>HSR Layout store</small></button>}
@@ -236,12 +254,17 @@ export function CartView() {
           {fulfil === 'delivery' ? (
             <>
               <label>Full address<input autoComplete="street-address" placeholder="House, street, area" value={f.line1} onChange={set('line1')} /></label>
-              <div className="two"><label>Landmark (optional)<input value={f.landmark} onChange={set('landmark')} /></label><label>Pincode<input inputMode="numeric" autoComplete="postal-code" placeholder="560xxx" maxLength={6} value={f.pincode} onChange={set('pincode')} /></label></div>
+              <div className="two"><label>Landmark (optional)<input value={f.landmark} onChange={set('landmark')} /></label><label>Pincode<input inputMode="numeric" autoComplete="postal-code" placeholder={allIndia ? '6-digit pincode' : '560xxx'} maxLength={6} value={f.pincode} onChange={set('pincode')} /></label></div>
+              {allIndia && f.pincode.trim().length === 6 && !blrPin && (
+                <div className="two"><label>City<input autoComplete="address-level2" value={f.city} onChange={set('city')} /></label><label>State (optional)<input autoComplete="address-level1" value={f.state} onChange={set('state')} /></label></div>
+              )}
+              {allIndia && f.pincode.trim().length === 6 && !blrPin && <p className="muted small">Ships in 1 to 2 days by courier. We WhatsApp you the tracking link.</p>}
             </>
           ) : (
             <p className="muted small">Collect from 764/A, 22nd Cross, Parangipalya Main Road, HSR Layout. We message you on WhatsApp when it is packed.</p>
           )}
         </div>
+        )}
         {needsRx && (
           <div className="co-card rxbox">
             <h3>Vet prescription</h3>
@@ -254,7 +277,7 @@ export function CartView() {
         )}
         <div className="co-card sum">
           <div><span>Subtotal</span><b>{inr(subtotal)}</b></div>
-          <div><span>Delivery</span><b>{fulfil === 'pickup' ? 'Free (pickup)' : fee ? inr(fee) : baseFee && freeShip ? <><s className="muted">{inr(baseFee)}</s> Free</> : 'Free'}</b></div>
+          <div><span>Delivery</span><b>{ful === 'digital' ? 'Instant download' : ful === 'pickup' ? 'Free (pickup)' : fee ? inr(fee) : baseFee && freeShip ? <><s className="muted">{inr(baseFee)}</s> Free</> : 'Free'}</b></div>
           {coupon ? (
             <div className="cp-on"><span>✓ <b>{coupon.code}</b> applied: {coupon.label.toLowerCase()}</span><button type="button" className="linkbtn" onClick={removeCoupon}>Remove</button></div>
           ) : !cpOpen ? (

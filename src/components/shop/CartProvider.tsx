@@ -63,8 +63,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     ecommerce('add_to_cart', [toItem({ ...l, key, qty } as CartLine)]);
     const gap = FREE_DELIVERY_MIN - (subtotal + l.price * qty);
     const id = ++tid.current;
-    setToast({ id, text: `Added to cart: ${l.title}`, nudge: gap > 0 ? `Add ${inr(gap)} more for free delivery` : 'You have free delivery' });
-    if (gap > 0) track('free_delivery_nudge_seen', { gap, cart_value: subtotal + l.price * qty });
+    setToast({ id, text: `Added to cart: ${l.title}`, nudge: l.category === 'Adoption Kits' ? 'Free delivery across India' : l.category === 'Books & Guides' ? 'Instant download after payment' : gap > 0 ? `Add ${inr(gap)} more for free delivery` : 'You have free delivery' });
+    if (gap > 0 && l.category !== 'Adoption Kits' && l.category !== 'Books & Guides') track('free_delivery_nudge_seen', { gap, cart_value: subtotal + l.price * qty });
     setTimeout(() => setToast((t) => (t && t.id === id ? null : t)), 4500);
     void newSub;
   }, [subtotal]);

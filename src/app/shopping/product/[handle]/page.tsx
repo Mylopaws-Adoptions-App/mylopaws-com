@@ -6,6 +6,8 @@ import { ProductBuy } from '@/components/shop/ProductBuy';
 import { ProductCard } from '@/components/shop/ProductCard';
 import { absUrl, allProducts, slugify, imagesOf, productDescription, inr, isRx, mrp, productPath, sell, shopLink, toCard, isClothing, sizeRank, listable, vetLink, CONCERNS } from '@/lib/shop';
 import { breadcrumbSchema, meta } from '@/lib/seo';
+import { KitInside } from '@/components/shop/KitSections';
+import { EBOOK_PAGE, KIT_PAGE, kitParts, partsFor } from '@/lib/kits';
 import { CONTACT, SITE } from '@/lib/site';
 
 export const revalidate = 900;
@@ -45,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const desc = (productDescription(p) || `${p.title} from Mylopaws Shopping, delivered in Bangalore.`).replace(/\s+/g, ' ').slice(0, 150);
   const img = imagesOf(p)[0];
   return meta({
-    title: `${p.title} | Buy online in Bangalore`.slice(0, 65), description: `${desc}`.slice(0, 155), path: productPath(handle),
+    title: `${p.title} | ${p.category === 'Adoption Kits' ? 'Free delivery across India' : p.is_digital ? 'Instant download' : 'Buy online in Bangalore'}`.slice(0, 65), description: `${desc}`.slice(0, 155), path: productPath(handle),
     image: img ? absUrl(img) : undefined, imageAlt: p.title, noindex: isRx(p),
   });
 }
@@ -61,7 +63,10 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const family = p.family ? all.filter((x) => x.family === p.family) : [p];
   const variants = family.map((x) => ({ handle: x.handle, label: x.variant_label ?? x.pack_size ?? 'Standard', price: sell(x) })).sort((a, b) => (a.price ?? 0) - (b.price ?? 0) || sizeRank(a.label) - sizeRank(b.label));
   const wear = isClothing(p.category);
-  const related = wear ? listable(all).filter((x) => isClothing(x.category) && x.family !== p.family).slice(0, 4) : all.filter((x) => x.handle !== p.handle && x.family !== p.family && (x.concerns ?? []).some((c) => (p.concerns ?? []).includes(c)) && (x.pet_type === p.pet_type || x.pet_type === 'both' || p.pet_type === 'both')).slice(0, 4);
+  const kit = p.category === 'Adoption Kits';
+  const digital = !!p.is_digital;
+  const inside = kit ? partsFor(await kitParts(), p) : [];
+  const related = kit ? listable(all).filter((x) => x.category === 'Adoption Kits' && x.family !== p.family).slice(0, 4) : wear ? listable(all).filter((x) => isClothing(x.category) && x.family !== p.family).slice(0, 4) : all.filter((x) => x.handle !== p.handle && x.family !== p.family && (x.concerns ?? []).some((c) => (p.concerns ?? []).includes(c)) && (x.pet_type === p.pet_type || x.pet_type === 'both' || p.pet_type === 'both')).slice(0, 4);
   const concerns = (p.concerns ?? []).filter((c) => CONCERNS[c]);
   const about = productDescription(p);
   const url = `${SITE.url}${productPath(handle)}`;
@@ -94,7 +99,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           <div>
             {p.brand && <p className="sp-brand">{p.brand}{p.pack_size ? ` · ${p.pack_size}` : ''}</p>}
             {about && <p className="lead-sm">{about}</p>}
-            <ProductBuy handle={p.handle} title={p.title} brand={p.brand} category={p.category} pack={p.pack_size} price={price} mrp={m} img={images[0] ?? ''} rx={rx} variants={variants} varLabel={wear ? 'Size' : 'Pack size'} />
+            <ProductBuy handle={p.handle} title={p.title} brand={p.brand} category={p.category} pack={p.pack_size} price={price} mrp={m} img={images[0] ?? ''} rx={rx} variants={variants} varLabel={wear || kit ? 'Size' : 'Pack size'} />
+            {(kit || digital) && <p className="muted small">{kit ? <>See the full kit, sizes and FAQs on the <Link href={KIT_PAGE}>Adoption Kits page</Link>.</> : <>More about the book on the <Link href={EBOOK_PAGE}>e-book page</Link>.</>}</p>}
             {p.in_store === true && (
               <div className="pickup">
                 <b>Pick up today at Mylopaws, HSR Layout</b>
@@ -102,17 +108,33 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 <a href={`https://www.google.com/maps/search/?api=1&query=${CONTACT.address.lat},${CONTACT.address.lng}`} rel="noopener" target="_blank">Open in Google Maps</a>
               </div>
             )}
+            {digital ? (
+              <ul className="trust">
+                <li>Instant PDF download right after payment</li>
+                <li>Link also sent on WhatsApp</li>
+                <li>Free with every Mylopaws Adoption Kit</li>
+              </ul>
+            ) : kit ? (
+              <ul className="trust">
+                <li>Free delivery anywhere in India</li>
+                <li>Free Pawprints of Love e-book, instant download</li>
+                <li>Free vet video consult on WhatsApp</li>
+                <li>No prescription medicines and no dewormers</li>
+              </ul>
+            ) : (
             <ul className="trust">
               <li>Free delivery over ₹3,000 across Bangalore, otherwise ₹100</li>
               <li>Free pickup from our HSR Layout store</li>
               <li>Genuine products, packed by the Mylopaws team</li>
               <li>Order updates on WhatsApp, no login needed</li>
             </ul>
+            )}
           </div>
         </div>
       </section>
       <section className="section tight alt">
         <div className="wrap pdp-info">
+          {inside.length > 0 && <div><KitInside parts={inside} /></div>}
           {(p.benefits?.length ?? 0) > 0 && <div><h2>Key benefits</h2><ul className="ticks">{p.benefits!.map((b) => <li key={b}>{b}</li>)}</ul></div>}
           {p.how_to_use && <div><h2>How to use</h2><p>{p.how_to_use}</p></div>}
           <div>

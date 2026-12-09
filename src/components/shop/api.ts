@@ -21,6 +21,7 @@ export async function shopApi<T = any>(action: string, body: Record<string, unkn
 export type Quote = {
   lines: { handle: string; title: string; price: number; mrp: number; qty: number; line_total: number; bundle: string | null; in_stock: boolean; rx: boolean; vaccine: boolean; image_url: string | null }[];
   subtotal: number; delivery_fee: number; free_delivery_gap: number; needs_rx: boolean; missing: number;
+  digital_only?: boolean; has_kit?: boolean; has_digital?: boolean; all_india?: boolean;
 };
 
 declare global { interface Window { Razorpay?: new (o: Record<string, unknown>) => { open: () => void; on: (e: string, cb: (r: unknown) => void) => void } } }
