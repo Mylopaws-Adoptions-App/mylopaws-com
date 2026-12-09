@@ -8,10 +8,9 @@ updated: 2026-12-09
 category: new-pet-parent
 order: 31
 featured: true
-image: "/images/blog/new-puppy-checklist.webp"
-imageAlt: "A puppy sitting beside its food bowl at home"
-imageCredit: "Chris Benson on Unsplash"
-imageCreditUrl: "https://unsplash.com/photos/puppy-beside-pet-bowl-b5YQQbMSWhQ"
+image: "/photos/blog/new-puppy-checklist.webp"
+imageAlt: "A fluffy puppy in a harness being held by its new pet parent"
+imageCredit: "Adobe Stock"
 reviewedBy: ""
 reviewedOn: ""
 tags:
