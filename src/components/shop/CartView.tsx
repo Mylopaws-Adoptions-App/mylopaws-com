@@ -203,7 +203,7 @@ export function CartView() {
         <h2 className="cart-h">Your cart</h2>
         {notice && <div className="notice" role="status">{notice}</div>}
         <div className={`fd-bar${gap === 0 || freeShip ? ' ok' : ''}`}>
-          {digitalOnly ? <span>E-book: <b>instant download</b> after payment, nothing to ship</span> : hasKit ? <span>Your Adoption Kit ships <b>free</b>, anywhere in India</span> : freeShip ? <span>Coupon <b>{coupon!.code}</b>: you have <b>free delivery</b></span> : gap > 0 ? <span>Add <b>{inr(gap)}</b> more for <b>free delivery</b></span> : <span>You have <b>free delivery</b></span>}
+          {digitalOnly ? <span>E-book: <b>instant download</b> after payment, nothing to ship</span> : hasKit ? <span>Delivery anywhere in India is <b>included</b> in your kit price</span> : freeShip ? <span>Coupon <b>{coupon!.code}</b>: you have <b>free delivery</b></span> : gap > 0 ? <span>Add <b>{inr(gap)}</b> more for <b>free delivery</b></span> : <span>You have <b>free delivery</b></span>}
           <span className="fd-track" aria-hidden="true"><span style={{ width: `${freeShip || hasKit || digitalOnly ? 100 : Math.min(100, (subtotal / freeMin) * 100)}%` }} /></span>
         </div>
         <ul className="cart-lines">
@@ -246,7 +246,7 @@ export function CartView() {
         ) : (
         <div className="co-card">
           <h3>Delivery</h3>
-          {allIndia && <p className="muted small">{hasKit ? 'Adoption Kits ship free across India by courier.' : 'We ship across India.'} Bangalore orders can also pick up from our HSR Layout store.</p>}
+          {allIndia && <p className="muted small">{hasKit ? 'Delivery across India is included in the Adoption Kit price.' : 'We ship across India.'} Bangalore orders can also pick up from our HSR Layout store.</p>}
           <div className="seg" role="radiogroup" aria-label="Delivery or pickup">
             <button type="button" role="radio" aria-checked={fulfil === 'delivery'} onClick={() => setFulfil('delivery')}><b>Deliver to me</b><small>{cfg ? `Arrives ${cfg.next_run_label}, ${cfg.delivery.window}` : 'Arrives in 1–3 days by Delhivery'}</small></button>
             {(cfg?.delivery.pickup_enabled ?? true) && <button type="button" role="radio" aria-checked={fulfil === 'pickup'} onClick={() => { setFulfil('pickup'); track('pickup_selected'); }}><b>Free pickup</b><small>HSR Layout store</small></button>}
@@ -277,7 +277,7 @@ export function CartView() {
         )}
         <div className="co-card sum">
           <div><span>Subtotal</span><b>{inr(subtotal)}</b></div>
-          <div><span>Delivery</span><b>{ful === 'digital' ? 'Instant download' : ful === 'pickup' ? 'Free (pickup)' : fee ? inr(fee) : baseFee && freeShip ? <><s className="muted">{inr(baseFee)}</s> Free</> : 'Free'}</b></div>
+          <div><span>Delivery</span><b>{ful === 'digital' ? 'Instant download' : ful === 'pickup' ? 'Free (pickup)' : fee ? inr(fee) : baseFee && freeShip ? <><s className="muted">{inr(baseFee)}</s> Free</> : hasKit ? 'Included in kit price' : 'Free'}</b></div>
           {coupon ? (
             <div className="cp-on"><span>✓ <b>{coupon.code}</b> applied: {coupon.label.toLowerCase()}</span><button type="button" className="linkbtn" onClick={removeCoupon}>Remove</button></div>
           ) : !cpOpen ? (

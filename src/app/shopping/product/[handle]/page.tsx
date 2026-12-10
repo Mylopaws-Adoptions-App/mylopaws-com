@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const desc = (productDescription(p) || `${p.title} from Mylopaws Shopping, delivered in Bangalore.`).replace(/\s+/g, ' ').slice(0, 150);
   const img = imagesOf(p)[0];
   return meta({
-    title: `${p.title} | ${p.category === 'Adoption Kits' ? 'Free delivery across India' : p.is_digital ? 'Instant download' : 'Buy online in Bangalore'}`.slice(0, 65), description: `${desc}`.slice(0, 155), path: productPath(handle),
+    title: `${p.title} | ${p.category === 'Adoption Kits' ? 'Delivery across India included' : p.is_digital ? 'Instant download' : 'Buy online in Bangalore'}`.slice(0, 65), description: `${desc}`.slice(0, 155), path: productPath(handle),
     image: img ? absUrl(img) : undefined, imageAlt: p.title, noindex: isRx(p),
   });
 }
@@ -112,13 +112,13 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               <ul className="trust">
                 <li>Instant PDF download right after payment</li>
                 <li>Link also sent on WhatsApp</li>
-                <li>Free with every Mylopaws Adoption Kit</li>
+                <li>Included in every Mylopaws Adoption Kit</li>
               </ul>
             ) : kit ? (
               <ul className="trust">
-                <li>Free delivery anywhere in India</li>
-                <li>Free Pawprints of Love e-book, instant download</li>
-                <li>Free vet video consult on WhatsApp</li>
+                <li>Price includes 18% GST and delivery anywhere in India</li>
+                <li>Pawprints of Love e-book included, instant download</li>
+                <li>Ships in 1 to 2 days by courier</li>
                 <li>No prescription medicines and no dewormers</li>
               </ul>
             ) : (

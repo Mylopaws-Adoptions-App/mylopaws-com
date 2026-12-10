@@ -101,17 +101,10 @@ export function OrderView() {
           )}
         </div>
       )}
-      {paid && o.items.some((i) => i.kit) && (
-        <div className="co-card">
-          <h3>Your free vet video consult</h3>
-          <p>Your Adoption Kit includes a free video consult with our vet. Message us on WhatsApp with your order number to book a time.</p>
-          <a className="btn btn-ghost" href={`https://wa.me/919071091699?text=${encodeURIComponent(`Hi Mylopaws, I'd like to book the free vet video consult from my Adoption Kit (order #${o.order_number}).`)}`}><WhatsApp size={18} /> Book my free vet consult</a>
-        </div>
-      )}
       <div className="co-card">
         <h3>Order #{o.order_number}</h3>
         <ul className="order-items">{o.items.map((i, n) => <li key={n}><span>{i.qty} × {i.title}{i.components?.length ? <small className="kit-parts">Inside: {i.components.map((c) => (c.qty > 1 ? `${c.qty} × ` : '') + c.label).join(' · ')} · Pawprints of Love e-book</small> : null}</span><b>{inr(i.price * i.qty)}</b></li>)}</ul>
-        <div className="sum"><div><span>Delivery</span><b>{Number(o.delivery_fee) ? inr(o.delivery_fee) : 'Free'}</b></div><div className="tot"><span>Total paid</span><b>{inr(o.total)}</b></div></div>
+        <div className="sum"><div><span>Delivery</span><b>{Number(o.delivery_fee) ? inr(o.delivery_fee) : o.fulfilment === 'digital' ? 'Instant download' : o.items.some((i) => i.kit) ? 'Included' : 'Free'}</b></div><div className="tot"><span>Total paid</span><b>{inr(o.total)}</b></div></div>
         <p className="muted small">{o.fulfilment === 'digital' ? 'Nothing to ship: your e-book is above.' : o.fulfilment === 'pickup' ? 'Collect from our HSR Layout store once we message you that it is ready.' : o.promised_date ? `Ships by Delhivery. Expected by ${new Date(o.promised_date + 'T00:00:00Z').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' })}; we WhatsApp you the tracking link when it ships.` : 'Ships by Delhivery in 1–3 days. We WhatsApp you the tracking link when it ships.'}</p>
         {o.rx_status === 'received' && <p className="muted small">Our team will check your prescription before packing.</p>}
         {o.tracking_url && <p><a href={o.tracking_url}>Track your delivery</a></p>}

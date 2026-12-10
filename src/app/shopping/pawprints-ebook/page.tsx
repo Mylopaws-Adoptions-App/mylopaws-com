@@ -20,7 +20,7 @@ const FAQ = [
   { q: 'What is Pawprints of Love?', a: 'Pawprints of Love is a 109-page guide by Mylopaws for new pet parents. It takes you through your first 30 days with a new puppy or dog, one step at a time, from getting your home ready to training, food, grooming, vaccines and vet visits.' },
   { q: 'How do I get the e-book after paying?', a: 'A download button appears on your order page right after payment, and we send the link on WhatsApp too (and by email if you give one). The link works for 7 days, and you can get a fresh link from your order page any time.' },
   { q: 'Can I read it on my phone?', a: 'Yes. It is a PDF, so it opens on any phone, tablet or computer.' },
-  { q: 'Is the e-book included in the Adoption Kits?', a: 'Yes. Every Mylopaws Adoption Kit includes the e-book for free, along with a free vet video consult.' },
+  { q: 'Is the e-book included in the Adoption Kits?', a: 'Yes. Every Mylopaws Adoption Kit includes the e-book.' },
   { q: 'Can I share my copy?', a: 'Please don’t. Each copy carries the buyer’s name and order number and is for personal use. If a friend needs one, they can buy it here.' },
   { q: 'Is it for puppies or adult dogs?', a: 'Both. It follows a puppy’s life stages, and the routines, training and health chapters work for newly adopted adult dogs too.' },
 ];
@@ -54,7 +54,7 @@ export default async function EbookPage() {
             </ul>
             <KitBuy options={[{ handle: ebook.handle, label: 'PDF', title: ebook.title, price, img }]} category="Books & Guides" cta="Buy the e-book" list="E-book page" />
             <p className="muted small">PDF, 109 pages, in English. You get the download link on screen right after payment and on WhatsApp. Your copy carries your name and is for personal use.</p>
-            {kitPrice ? <p className="ok-line">Getting a new dog? It&rsquo;s <b>free</b> in every <Link href={KIT_PAGE}>Adoption Kit</Link> (from {inr(kitPrice)}, with a free vet consult and free delivery).</p> : null}
+            {kitPrice ? <p className="ok-line">Getting a new dog? The e-book comes included in every <Link href={KIT_PAGE}>Adoption Kit</Link> (from {inr(kitPrice)}, GST and delivery across India included).</p> : null}
           </div>
         </div>
       </section>

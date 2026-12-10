@@ -76,7 +76,7 @@ export default async function ShoppingPage() {
       {Number.isFinite(kitFrom) && (
         <section className="section tight">
           <div className="wrap vetstrip kitstrip">
-            <div><h2>Just adopted a dog?</h2><p>Our Adoption Kits have everything for the first 30 days: food, treats, grooming, a collar and leash, our Pawprints of Love e-book and a free vet consult. From ₹{kitFrom.toLocaleString('en-IN')}, free delivery across India.</p></div>
+            <div><h2>Just adopted a dog?</h2><p>Our Adoption Kits have everything for the first 30 days: food, treats, grooming, a collar and leash, and our Pawprints of Love e-book. From ₹{kitFrom.toLocaleString('en-IN')}, GST and delivery across India included.</p></div>
             <Link className="btn btn-yellow" href="/shopping/adoption-kit/">See the Adoption Kits</Link>
           </div>
         </section>

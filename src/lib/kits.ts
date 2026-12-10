@@ -8,15 +8,11 @@ export type KitPart = { kit_family: string; component_handle: string | null; lab
 export const EBOOK_HANDLE = 'pawprints-of-love-ebook';
 export const KIT_PAGE = '/shopping/adoption-kit/';
 export const EBOOK_PAGE = '/shopping/pawprints-ebook/';
-export const VET_CONSULT_VALUE = 650; // the price of a vet consult on the site, counted once in the savings box
 export const PUPPY_FAMILY = 'puppy-adoption-kit';
 export const ADULT_FAMILY = 'adult-dog-adoption-kit';
 
-/** Goods at MRP (component MRPs from the catalogue and the accessory supplier list), by kit kind and size. */
-export const GOODS_MRP: Record<'puppy' | 'adult', Record<'Small' | 'Medium' | 'Large', number>> = {
-  puppy: { Small: 1961, Medium: 2141, Large: 2251 },
-  adult: { Small: 2374, Medium: 2554, Large: 2814 },
-};
+/** Kit prices are per size (GST and delivery across India included); the catalogue is the source of truth. */
+export const KIT_FROM = { puppy: 2299, adult: 2799 } as const;
 
 export type Breed = { slug: string; name: string; short: string; kind: 'puppy' | 'adult'; size: 'Small' | 'Medium' | 'Large'; handle: string; intro: string; tips: string[] };
 export const BREEDS: Breed[] = [
@@ -33,17 +29,17 @@ export const BREEDS: Breed[] = [
   {
     slug: 'labrador-puppy', name: 'Labrador Puppy', short: 'Labrador', kind: 'puppy', size: 'Large', handle: 'labrador-puppy-adoption-kit',
     intro: 'Labrador puppies are friendly, playful and always hungry. This kit gets you set up with food, treats, grooming and a 30-day plan.',
-    tips: ['Labs gain weight easily: measure meals and keep treats small.', 'Chewing is normal at this age. Keep shoes and wires out of reach.', 'Book your free vet consult to plan the vaccine and deworming schedule.'],
+    tips: ['Labs gain weight easily: measure meals and keep treats small.', 'Chewing is normal at this age. Keep shoes and wires out of reach.', 'Ask your vet to plan the vaccine and deworming schedule.'],
   },
   {
     slug: 'german-shepherd-puppy', name: 'German Shepherd Puppy', short: 'German Shepherd', kind: 'puppy', size: 'Large', handle: 'german-shepherd-puppy-adoption-kit',
     intro: 'German Shepherd puppies are clever, loyal and need early training. This kit covers food, treats, grooming, a collar and leash, and a 30-day plan.',
-    tips: ['Start short training sessions early. GSDs love having a job.', 'They shed a lot: brushing a few times a week helps.', 'Ask the vet in your free consult about joint-friendly exercise while your puppy grows.'],
+    tips: ['Start short training sessions early. GSDs love having a job.', 'They shed a lot: brushing a few times a week helps.', 'Ask your vet about joint-friendly exercise while your puppy grows.'],
   },
   {
     slug: 'beagle-puppy', name: 'Beagle Puppy', short: 'Beagle', kind: 'puppy', size: 'Medium', handle: 'beagle-puppy-adoption-kit',
     intro: 'Beagle puppies are curious, noisy and follow their nose everywhere. This kit gets your home ready for the first 30 days.',
-    tips: ['Beagles follow scents: always walk them on a leash.', 'Their ears need a check every week. Ask the vet in your free consult how to clean them.', 'Use treats and patience for training. The e-book shows you how.'],
+    tips: ['Beagles follow scents: always walk them on a leash.', 'Their ears need a check every week. Ask your vet how to clean them.', 'Use treats and patience for training. The e-book shows you how.'],
   },
   {
     slug: 'shih-tzu-puppy', name: 'Shih Tzu Puppy', short: 'Shih Tzu', kind: 'puppy', size: 'Small', handle: 'shih-tzu-puppy-adoption-kit',
@@ -76,12 +72,6 @@ export function partsFor(parts: KitPart[], p: Pick<ShopProduct, 'family' | 'vari
   return parts.filter((k) => k.kit_family === p.family && (k.size == null || k.size === p.variant_label));
 }
 
-/** Savings box numbers: goods at MRP + the vet consult at its usual price, against the kit price. */
-export function savings(kind: 'puppy' | 'adult', size: 'Small' | 'Medium' | 'Large', price: number) {
-  const goods = GOODS_MRP[kind][size];
-  const worth = goods + VET_CONSULT_VALUE;
-  return { goods, consult: VET_CONSULT_VALUE, worth, price, save: Math.max(0, worth - price), pct: Math.max(0, Math.round((1 - price / worth) * 100)) };
-}
 
 export async function kitCatalogue() {
   const [all, parts] = await Promise.all([allProducts(), kitParts()]);
