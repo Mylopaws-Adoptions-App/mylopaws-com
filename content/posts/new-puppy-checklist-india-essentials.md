@@ -201,12 +201,12 @@ No car? [Mylopaws Travel](https://wa.me/919036608453?text=Hi%20Mylopaws%2C%20I%2
 
 ## Get the whole list in one box
 
-We're putting this entire checklist into a single **Mylopaws Adoption Kit** — a Puppy Kit and an Adult Dog Kit, with everything above at a lower price than buying each item separately. Every kit comes with:
+We've put this entire checklist into a single **Mylopaws Adoption Kit** — a Puppy Kit and an Adult Dog Kit, with everything above at a lower price than buying each item separately. Every kit comes with:
 
 - **Pawprints of Love**, our 30-day, day-by-day e-book: potty training, routines, basic commands, socialising, separation anxiety, deworming, vaccines, ticks and first aid
 - A **free video consult** with a Mylopaws vet
 
-[**Ask us about the Adoption Kit on WhatsApp**](https://wa.me/919071091699?text=Hi%20Mylopaws%2C%20I%27d%20like%20the%20Adoption%20Kit%20for%20my%20new%20puppy.) or browse the [Mylopaws shop](/shopping/).
+[**See the Mylopaws Adoption Kits**](/shopping/adoption-kit/) or [get just the e-book](/shopping/pawprints-ebook/). Questions? [WhatsApp us](https://wa.me/919071091699?text=Hi%20Mylopaws%2C%20I%27d%20like%20the%20Adoption%20Kit%20for%20my%20new%20puppy.).
 
 ## Pawprints of Love
 
