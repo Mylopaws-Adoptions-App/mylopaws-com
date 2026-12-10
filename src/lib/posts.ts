@@ -103,4 +103,4 @@ export const postsIn = (cat: CategorySlug) => {
   const list = load().filter((p) => p.category === cat);
   return cat === 'new-pet-parent' ? [...list].sort((a, b) => (a.order ?? 99) - (b.order ?? 99)) : list;
 };
-export const fmtDate = (d: string) => new Date(d + 'T00:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+export const fmtDate = (d: string) => new Date(d + 'T00:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
