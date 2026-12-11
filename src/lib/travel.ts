@@ -32,7 +32,7 @@ export const TRAVEL: TravelService[] = [
     faq: [
       { q: 'What are your timings?', a: 'We run every day from 6 am to midnight. Book in advance for early-morning or late-night trips.' },
       { q: 'Can large dogs travel?', a: 'Yes. Tell us your dog’s size and breed when booking so we send a vehicle with enough space.' },
-      { q: 'Do I need a crate or carrier?', a: 'Cats should always travel in a carrier. For dogs, a leash and harness is usually enough; anxious dogs are often calmer in a crate.' },
+      { q: 'Do I need a crate or carrier?', a: 'Cats should always travel in a carrier. Dogs must wear a collar and leash (a harness is fine too); anxious dogs are often calmer in a crate.' },
     ],
     posts: ['prepare-dog-first-cab-ride-bangalore', 'pet-travel-bangalore-mistake-pet-parents-make'],
   },
