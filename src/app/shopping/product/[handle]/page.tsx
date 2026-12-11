@@ -7,6 +7,7 @@ import { ProductCard } from '@/components/shop/ProductCard';
 import { absUrl, allProducts, slugify, imagesOf, productDescription, inr, isRx, mrp, productPath, sell, shopLink, toCard, isClothing, sizeRank, listable, vetLink, CONCERNS } from '@/lib/shop';
 import { breadcrumbSchema, meta } from '@/lib/seo';
 import { KitInside } from '@/components/shop/KitSections';
+import { StickyBuy } from '@/components/shop/StickyBuy';
 import { EBOOK_PAGE, KIT_PAGE, kitParts, partsFor } from '@/lib/kits';
 import { CONTACT, SITE } from '@/lib/site';
 
@@ -98,8 +99,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           <Gallery images={images} alt={p.title} />
           <div>
             {p.brand && <p className="sp-brand">{p.brand}{p.pack_size ? ` · ${p.pack_size}` : ''}</p>}
-            {about && <p className="lead-sm">{about}</p>}
             <ProductBuy handle={p.handle} title={p.title} brand={p.brand} category={p.category} pack={p.pack_size} price={price} mrp={m} img={images[0] ?? ''} rx={rx} variants={variants} varLabel={wear || kit ? 'Size' : 'Pack size'} />
+            {price ? <StickyBuy title={p.title} price={price} /> : null}
+            {about && <p className="lead-sm pdp-about">{about}</p>}
             {(kit || digital) && <p className="muted small">{kit ? <>See the full kit, sizes and FAQs on the <Link href={KIT_PAGE}>Adoption Kits page</Link>.</> : <>More about the book on the <Link href={EBOOK_PAGE}>e-book page</Link>.</>}</p>}
             {p.in_store === true && (
               <div className="pickup">
