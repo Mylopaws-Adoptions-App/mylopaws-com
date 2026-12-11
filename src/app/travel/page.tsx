@@ -19,8 +19,8 @@ const FAQ = [
   { q: 'How much does it cost?', a: 'It depends on distance, timing and the pet. Message us on WhatsApp and we confirm a quote before the trip.' },
   { q: 'Do you go outside Bangalore?', a: 'Yes, anywhere in India by road, from weekend getaways to full relocations.' },
   { q: 'Do you carry cats and other pets?', a: 'Yes: dogs, cats and small pets. Cats should travel in a carrier.' },
-  { q: 'Can you carry large or senior dogs?', a: 'Yes. Tell us your dog’s size and mobility when you book, and we send the right vehicle. Please bring your dog down to the cab at pickup.' },
-  { q: 'Do you pick up from my door?', a: 'We pick up and drop at the cab: please bring your pet down to the vehicle on a collar and leash (cats in a carrier). Our driver handles your pet during the ride; there is no separate pet handler.' },
+  { q: 'Can you carry large or senior dogs?', a: 'Yes. Tell us your dog’s size and mobility when you book, and we send the right vehicle. You board and deboard your dog at the cab, and our driver ensures a safe journey.' },
+  { q: 'Do you pick up from my door?', a: 'You board and deboard your pet at the cab, on a collar and leash (cats in a carrier), and our driver ensures a safe journey. There is no separate pet handler.' },
   { q: 'Is this an ambulance service?', a: 'No. We are a pet cab. In a life-threatening emergency, call your vet first and take the fastest route.' },
 ];
 
