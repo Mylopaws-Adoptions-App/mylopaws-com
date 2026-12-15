@@ -10,7 +10,7 @@ import { VetNote } from '@/components/Vet';
 import { THERAPIES, therapyBySlug, type Therapy } from '@/lib/therapies';
 import { TRAVEL, travelBySlug, type TravelService } from '@/lib/travel';
 import { allPosts, postBySlug, CATEGORIES, fmtDate, type Post } from '@/lib/posts';
-import { SITE, bookLink } from '@/lib/site';
+import { SITE, CONTACT, bookLink } from '@/lib/site';
 import { breadcrumbSchema, meta, serviceSchema } from '@/lib/seo';
 
 const hasImage = (src?: string) => !!src && (src.startsWith('http') || fs.existsSync(path.join(process.cwd(), 'public', src)));
@@ -199,7 +199,7 @@ function TravelPage({ t }: { t: TravelService }) {
             <div className="eyebrow">Popular for</div>
             <h2>Trips we <em>run</em> every week.</h2>
             <ul className="ticks">{t.forWho.map((s) => <li key={s}>{s}</li>)}</ul>
-            <p className="muted" style={{ marginTop: 24, display: 'flex', gap: 10, alignItems: 'center' }}><Clock /> Every day, 6 am to midnight</p>
+            <p className="muted" style={{ marginTop: 24, display: 'flex', gap: 10, alignItems: 'center' }}><Clock /> Every day, 6 am to midnight · WhatsApp or call Mylopaws Travel on <a href={bookLink('travel')}>{CONTACT.travel.phone}</a></p>
           </div>
           <div>
             <div className="eyebrow">Questions</div>
@@ -224,7 +224,7 @@ function TravelPage({ t }: { t: TravelService }) {
       <RelatedPosts slugs={t.posts} />
       <CtaBand
         title={<>Ready when <em>you</em> are.</>}
-        text="Message us on WhatsApp. We confirm the route, timing and quote with you."
+        text={`Message Mylopaws Travel on WhatsApp at ${CONTACT.travel.phone}. We confirm the route, timing and quote with you.`}
         href={bookLink('travel')}
         label="Book a pet cab"
       />
