@@ -63,7 +63,7 @@ export const TRAVEL: TravelService[] = [
     name: 'Airport pet transfers',
     short: 'To and from Kempegowda International Airport, timed to your flight.',
     title: 'Pet Airport Transfer in Bangalore: Kempegowda (BLR)',
-    description: 'Pet-friendly airport transfers to and from Bangalore’s Kempegowda International Airport. Timed to your flight, with room for crates. Mylopaws.',
+    description: 'Pet cab to and from Bangalore airport (BLR), timed to your flight, with room for crates. Book Mylopaws Travel on WhatsApp +91 90366 08453.',
     intro:
       'Getting a pet to the airport means crates, paperwork and tight timing, and most cabs will not take the crate at all. Our airport transfers are planned around your flight and your pet’s travel requirements.',
     points: [
