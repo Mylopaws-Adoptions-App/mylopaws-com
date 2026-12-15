@@ -25,7 +25,7 @@ const FAQ = [
   { q: 'Which areas of Bangalore do you serve?', a: 'Mylopaws Travel covers all of Bangalore and outstation trips across India. Dermacare runs from our salon in HSR Layout, with doorstep sessions in many areas. Homes is in Bangalore, and Mylopaws Shopping delivers across the city.' },
   { q: 'How do I book?', a: 'Message the right team on WhatsApp: Travel on +91 90366 08453, Dermacare on +91 91489 35441, and Homes or Shopping on +91 90710 91699. A real person replies and confirms everything with you.' },
   { q: 'How much does it cost?', a: 'Dermacare grooming plans are listed with prices on the Dermacare page, with a plan finder that shows what you save. Cab trips, therapies and boarding depend on your pet, route and needs, so we quote on WhatsApp once we know the details.' },
-  { q: 'Do you work with cats too?', a: 'Yes. Cats ride in our cabs, get Dermacare therapies, shop for food and care, and Mylopaws Homes is currently focused on cat boarding.' },
+  { q: 'Do you work with cats too?', a: 'Yes. Cats ride in our cabs, get Dermacare therapies, shop for food and care, and Mylopaws Homes connects you with curated cat boarders who look after cats in their own homes.' },
 ];
 
 export default async function HomePage() {
@@ -107,7 +107,7 @@ export default async function HomePage() {
                 <div className="chips"><span>Ticks &amp; fleas</span><span>Skin infections</span><span>Shedding</span><span>At your door</span></div>
               </div>
             </TiltLink>
-            <TiltLink href="/homes/" className="sol" sol="homes" ariaLabel="Mylopaws Homes: home-style cat boarding">
+            <TiltLink href="/homes/" className="sol" sol="homes" ariaLabel="Mylopaws Homes: curated home cat boarders">
               <div className="sol-photo">
                 <Photo src={photo('/images/cat-dog-sleeping.webp')} alt="A dog and a cat sleeping close together" />
                 <div className="sol-top">

@@ -2,13 +2,13 @@ import Link from 'next/link';
 import { QuickAnswer, CtaBand, Faq, JsonLd, PageHero, Slot, faqSchema } from '@/components/Blocks';
 import { Arrow, Car, Clock } from '@/components/Icons';
 import { TRAVEL } from '@/lib/travel';
-import { CONTACT, bookLink } from '@/lib/site';
+import { CONTACT, FARES, bookLink } from '@/lib/site';
 import { breadcrumbSchema, meta, travelSchema } from '@/lib/seo';
 import { postsIn } from '@/lib/posts';
 
 export const metadata = meta({
   title: 'Mylopaws Travel: Pet-Friendly Cabs in Bangalore',
-  description: 'Dedicated pet cabs in Bangalore for dogs and cats: city rides, vet visits, airport transfers and outstation trips. 6 am to midnight. Book Mylopaws Travel.',
+  description: 'Pet cabs in Bangalore for dogs and cats from ₹50/km: city rides, vet visits, airport transfers and outstation trips, 6 am to midnight.',
   path: '/travel/',
 });
 
@@ -16,7 +16,7 @@ const FAQ = [
   { q: 'Why not just take a regular cab?', a: 'Many ride-hailing drivers refuse or cancel when they see a pet, and their cars are not prepared for one. Our cabs are booked for pets, every time.' },
   { q: 'What are your hours?', a: 'Every day from 6 am to midnight. For earlier or later trips, ask us and we will try to arrange it.' },
   { q: 'Can I travel with my pet?', a: 'Yes, most pet parents ride along. We can also take your pet alone to the salon, boarding or family.' },
-  { q: 'How much does it cost?', a: 'It depends on distance, timing and the pet. Message us on WhatsApp and we confirm a quote before the trip.' },
+  { q: 'How much does a pet cab cost?', a: `₹${FARES.oneWayPerKm} per km for a one-way trip and ₹${FARES.roundTripPerKm} per km for a round trip, with distance measured from pick-up to drop. Waiting at the drop, if you need it, is ₹${FARES.waitingPerHour} per hour. A 10 km one-way ride costs ₹${10 * FARES.oneWayPerKm}. We confirm the fare on WhatsApp before the trip.` },
   { q: 'Do you go outside Bangalore?', a: 'Yes, anywhere in India by road, from weekend getaways to full relocations.' },
   { q: 'Do you carry cats and other pets?', a: 'Yes: dogs, cats and small pets. Cats should travel in a carrier.' },
   { q: 'Can you carry large or senior dogs?', a: 'Yes. Tell us your dog’s size and mobility when you book, and we send the right vehicle. You board and deboard your dog at the cab, and our driver ensures a safe journey.' },
@@ -41,7 +41,7 @@ export default function TravelPage() {
           <a className="btn btn-ghost" href={`tel:${CONTACT.travel.phone.replace(/\s/g, '')}`}>Call {CONTACT.travel.phone}</a>
         </div>
       </PageHero>
-      <QuickAnswer q="What is the best pet cab service in Bangalore?">Mylopaws Travel runs dedicated pet-friendly cabs across Bangalore, every day from 6 am to midnight, with drivers who expect dogs, cats and crates. It covers city rides, vet visits, Bangalore airport (BLR) transfers and outstation road trips, booked on WhatsApp at +91 90366 08453.</QuickAnswer>
+      <QuickAnswer q="What is the best pet cab service in Bangalore?">Mylopaws Travel runs dedicated pet-friendly cabs across Bangalore, every day from 6 am to midnight, with drivers who expect dogs, cats and crates. It covers city rides, vet visits, Bangalore airport (BLR) transfers and outstation road trips, at ₹{FARES.oneWayPerKm} per km one way or ₹{FARES.roundTripPerKm} per km for a round trip, booked on WhatsApp at {CONTACT.travel.phone}.</QuickAnswer>
 
       <section className="section">
         <div className="wrap">
@@ -62,6 +62,19 @@ export default function TravelPage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section tight" id="fares">
+        <div className="wrap">
+          <div className="eyebrow">Fares</div>
+          <h2>Simple, <em>per-km</em> pricing.</h2>
+          <div className="grid grid-3" style={{ marginTop: 16 }}>
+            <div className="card"><h3>₹{FARES.oneWayPerKm} / km</h3><p>One-way trip. Distance is measured from pick-up to drop.</p></div>
+            <div className="card"><h3>₹{FARES.roundTripPerKm} / km</h3><p>Round trip: we take your pet there and bring them back.</p></div>
+            <div className="card"><h3>₹{FARES.waitingPerHour} / hour</h3><p>Waiting at the drop, only if you need it (a vet visit or grooming session, say).</p></div>
+          </div>
+          <p className="muted" style={{ marginTop: 16 }}>Example: a 10 km one-way ride costs ₹{10 * FARES.oneWayPerKm}. We confirm the fare on WhatsApp before every trip.</p>
         </div>
       </section>
 

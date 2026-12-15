@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CONTACT, SITE, SOLUTIONS, bookLink } from '@/lib/site';
+import { COMPANY, CONTACT, DRUG_LICENCE, SITE, SOLUTIONS, bookLink } from '@/lib/site';
 import { Wordmark } from './Logo';
 import { BookMenu } from './BookMenu';
 import { SocialIcons } from './Social';
@@ -52,7 +52,7 @@ export function Footer() {
         </div>
         <p className="foot-vision" aria-hidden="true">Strong, tightly bonded <span>pawfamilies.</span></p>
         <div className="foot-base">
-          <span>&copy; {y} Mylopaws. All rights reserved.</span>
+          <span>&copy; {y} Mylopaws, a brand of {COMPANY.legalName}. Licensed pet pharmacy: Karnataka retail drug licences {DRUG_LICENCE.form20} (Form 20) and {DRUG_LICENCE.form21} (Form 21).</span>
           <span>
             <Link href="/privacy-policy/">Privacy</Link> &middot; <Link href="/terms-of-service/">Terms</Link> &middot;{' '}
             <Link href="/cancellation-refund-policy/">Refunds</Link> &middot; <Link href="/shipping-delivery-policy/">Delivery</Link> &middot;{' '}

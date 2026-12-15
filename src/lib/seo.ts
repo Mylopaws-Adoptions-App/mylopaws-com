@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CONTACT, SITE, SOCIAL } from './site';
+import { COMPANY, CONTACT, DERMACARE_OFFER, DRUG_LICENCE, FARES, SITE, SOCIAL } from './site';
 
 /** Page metadata with canonical, Open Graph and Twitter. Titles 30–65 chars, descriptions ≤155 (Bing rules). */
 export function meta(opts: { title: string; description: string; path: string; type?: 'website' | 'article'; published?: string; modified?: string; image?: string; imageAlt?: string; keywords?: string[]; noindex?: boolean }): Metadata {
@@ -39,6 +39,8 @@ export const orgSchema = {
   '@type': 'Organization',
   '@id': `${SITE.url}/#org`,
   name: SITE.name,
+  legalName: COMPANY.legalName,
+  foundingDate: COMPANY.foundingDate,
   url: SITE.url,
   logo: `${SITE.url}/images/mylopaws-logo.png`,
   email: SITE.email,
@@ -46,6 +48,10 @@ export const orgSchema = {
   description: SITE.description,
   areaServed: { '@type': 'City', name: 'Bengaluru' },
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560102', addressCountry: 'IN' },
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', name: `Retail drug sale licence, Form 20 (${DRUG_LICENCE.form20})`, credentialCategory: 'licence', recognizedBy: { '@type': 'GovernmentOrganization', name: 'Drugs Control Department, Government of Karnataka' } },
+    { '@type': 'EducationalOccupationalCredential', name: `Retail drug sale licence, Form 21 (${DRUG_LICENCE.form21})`, credentialCategory: 'licence', recognizedBy: { '@type': 'GovernmentOrganization', name: 'Drugs Control Department, Government of Karnataka' } },
+  ],
   knowsAbout: ['Pet-friendly cabs', 'Pet travel in Bangalore', 'Dog skin care', 'Tick and flea treatment', 'Cat boarding', 'Pet supplies delivery'],
   sameAs: [SOCIAL.instagram.url, SOCIAL.facebook.url, SOCIAL.linkedin.url, SOCIAL.google.url],
   contactPoint: [
@@ -84,7 +90,10 @@ export function dermacareSchema(therapies: { name: string; slug: string }[]) {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Mylopaws Dermacare therapies',
-      itemListElement: therapies.map((t) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t.name, url: `${SITE.url}/${t.slug}/` } })),
+      itemListElement: [
+        { '@type': 'Offer', name: DERMACARE_OFFER.name, price: DERMACARE_OFFER.price, priceCurrency: 'INR', itemOffered: { '@type': 'Service', name: 'Full Grooming' } },
+        ...therapies.map((t) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t.name, url: `${SITE.url}/${t.slug}/` } })),
+      ],
     },
   };
 }
@@ -99,6 +108,11 @@ export const travelSchema = {
   telephone: CONTACT.travel.phone.replace(/\s/g, ''),
   areaServed: [{ '@type': 'City', name: 'Bengaluru' }, { '@type': 'Country', name: 'India' }],
   hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '06:00', closes: '23:59' },
+  offers: [
+    { '@type': 'Offer', name: 'One-way pet cab', priceSpecification: { '@type': 'UnitPriceSpecification', price: FARES.oneWayPerKm, priceCurrency: 'INR', unitText: 'km', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'KMT' } } },
+    { '@type': 'Offer', name: 'Round-trip pet cab', priceSpecification: { '@type': 'UnitPriceSpecification', price: FARES.roundTripPerKm, priceCurrency: 'INR', unitText: 'km', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'KMT' } } },
+    { '@type': 'Offer', name: 'Waiting at drop', priceSpecification: { '@type': 'UnitPriceSpecification', price: FARES.waitingPerHour, priceCurrency: 'INR', unitText: 'hour', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'HUR' } } },
+  ],
 };
 
 export function serviceSchema(name: string, path: string, description: string, provider = `${SITE.url}/#org`) {

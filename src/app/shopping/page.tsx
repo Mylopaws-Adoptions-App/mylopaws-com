@@ -9,6 +9,7 @@ import { ProductCard } from '@/components/shop/ProductCard';
 import { ShopBrowser } from '@/components/shop/ShopBrowser';
 import { allProducts, bundles, brandList, collections, imagesOf, isRx, sell, mrp, shopLink, slugify, toCard, listable, isClothing, vaccineLink, vetLink, CONCERNS, HOME_CONCERNS } from '@/lib/shop';
 import { breadcrumbSchema, meta } from '@/lib/seo';
+import { DRUG_LICENCE } from '@/lib/site';
 
 export const revalidate = 900; // catalogue refreshes from Supabase every 15 minutes
 
@@ -19,6 +20,7 @@ export const metadata = meta({
 });
 
 const FAQ = [
+  { q: 'Is Mylopaws a licensed pet pharmacy?', a: `Yes. Mylopaws is a brand of Prescom Technologies Private Limited, which holds retail drug sale licences ${DRUG_LICENCE.form20} (Form 20) and ${DRUG_LICENCE.form21} (Form 21) from the Drugs Control Department, Karnataka, valid from ${DRUG_LICENCE.validFrom}. Prescription medicines are dispensed only against a vet’s prescription.` },
   { q: 'Is delivery free?', a: 'Delivery is free across Bangalore on orders of ₹3,000 or more, and ₹100 below that. Pickup from our HSR Layout store is always free.' },
   { q: 'Do I need an account to order?', a: 'No. Check out as a guest with your name and mobile number. We send order updates on WhatsApp.' },
   { q: 'How do prescription medicines work?', a: 'Prescription-only products need a valid vet prescription. You upload a photo or PDF at checkout before paying, and our team checks it before packing. No prescription? Our vet, Dr Amrita, can consult on WhatsApp for ₹650.' },
@@ -61,7 +63,7 @@ export default async function ShoppingPage() {
           <a className="btn btn-ghost" href={shopLink('Hi Mylopaws, I need help choosing for my pet.')}>Ask on WhatsApp</a>
         </div>
       </PageHero>
-      <QuickAnswer q="Where can I buy pet supplies with delivery in Bangalore?">Mylopaws Shopping is a one-stop pet store that delivers across Bangalore (free over ₹3,000) or is ready to collect free from HSR Layout: food and treats, grooming and hygiene, tick and flea care, supplements and vet medicines. No account needed, and updates come on WhatsApp.</QuickAnswer>
+      <QuickAnswer q="Where can I buy pet supplies with delivery in Bangalore?">Mylopaws Shopping is a one-stop pet store that delivers across Bangalore (free over ₹3,000) or is ready to collect free from HSR Layout: food and treats, grooming and hygiene, tick and flea care, supplements and vet medicines. It is a licensed pet pharmacy (Karnataka retail drug licences {DRUG_LICENCE.form20} and {DRUG_LICENCE.form21}), so prescription medicines are dispensed against a vet’s prescription. No account needed, and updates come on WhatsApp.</QuickAnswer>
 
       <section className="section tight">
         <h2 className="sr-only">Why shop with Mylopaws</h2>

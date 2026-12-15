@@ -1,4 +1,4 @@
-import { CONTACT, SITE, SOCIAL } from '@/lib/site';
+import { COMPANY, CONTACT, DERMACARE_OFFER, DRUG_LICENCE, FARES, SITE, SOCIAL } from '@/lib/site';
 import { THERAPIES } from '@/lib/therapies';
 import { TRAVEL } from '@/lib/travel';
 import { allPosts } from '@/lib/posts';
@@ -13,13 +13,13 @@ export function GET() {
     '',
     `> ${SITE.description} Vision: ${SITE.vision}`,
     '',
-    'Mylopaws is based in HSR Layout, Bengaluru (Bangalore), Karnataka, India. Every solution is booked on WhatsApp with a real person. Dermacare prepaid grooming plans (6 and 12 months) are priced on the Dermacare page; cab trips, therapies and boarding are quoted per pet after a quick chat.',
+    `Mylopaws is a brand of ${COMPANY.legalName}, founded on ${COMPANY.founded} and based in HSR Layout, Bengaluru (Bangalore), Karnataka, India. Every solution is booked on WhatsApp with a real person. Dermacare prepaid grooming plans (6 and 12 months) are priced on the Dermacare page; therapies and boarding are confirmed per pet after a quick chat on WhatsApp.`,
     '',
     '## Solutions',
-    `- [Mylopaws Travel](${u('/travel/')}): dedicated pet-friendly cabs in Bangalore, every day 6 am to midnight. Intracity rides, vet visits, Bangalore airport (BLR) transfers and outstation trips across India. WhatsApp ${CONTACT.travel.phone}.`,
-    `- [Mylopaws Dermacare](${u('/dermacare/')}) — prepaid plans at ${u('/dermacare/#plans')}: ${THERAPIES.length} specialist skin and fur therapies for dogs and cats (ticks and fleas, skin infections, allergies, shedding, dull coat) at the HSR Layout salon or at home. ${CONTACT.dermacare.hours}. WhatsApp ${CONTACT.dermacare.phone}.`,
-    `- [Mylopaws Homes](${u('/homes/')}): calm, home-style cat boarding in Bangalore with daily updates. WhatsApp ${CONTACT.homes.phone}.`,
-    `- [Mylopaws Shopping](${u('/shopping/')}): one-stop pet store with delivery across Bangalore — food and treats, grooming, hygiene, tick and flea care, supplements and vet medicines. WhatsApp ${CONTACT.homes.phone}.`,
+    `- [Mylopaws Travel](${u('/travel/')}): dedicated pet-friendly cabs in Bangalore, every day 6 am to midnight. Fares: ₹${FARES.oneWayPerKm}/km one way, ₹${FARES.roundTripPerKm}/km round trip (distance from pick-up to drop), ₹${FARES.waitingPerHour}/hour waiting at the drop. Intracity rides, vet visits, Bangalore airport (BLR) transfers and outstation trips across India. WhatsApp ${CONTACT.travel.phone}.`,
+    `- [Mylopaws Dermacare](${u('/dermacare/')}) — prepaid plans at ${u('/dermacare/#plans')}: ${THERAPIES.length} specialist skin and fur therapies for dogs and cats, plus Full Grooming at ₹${DERMACARE_OFFER.price} for a first visit at the salon, (ticks and fleas, skin infections, allergies, shedding, dull coat) at the HSR Layout salon or at home. ${CONTACT.dermacare.hours}. WhatsApp ${CONTACT.dermacare.phone}.`,
+    `- [Mylopaws Homes](${u('/homes/')}): connects pet parents with curated, credible cat boarders who look after cats in their own loving homes in Bangalore (not catteries). WhatsApp ${CONTACT.homes.phone}.`,
+    `- [Mylopaws Shopping](${u('/shopping/')}): one-stop pet store with delivery across Bangalore — food and treats, grooming, hygiene, tick and flea care, supplements and vet medicines from a licensed pet pharmacy (Karnataka retail drug licences ${DRUG_LICENCE.form20} and ${DRUG_LICENCE.form21}; prescription medicines only against a vet prescription). WhatsApp ${CONTACT.homes.phone}.`,
     `- [Mylopaws Adoption Kits](${u('/shopping/adoption-kit/')}): everything for a new dog's first 30 days in one box. Puppy Kit ₹2,299 / ₹2,399 / ₹2,499 and Adult Dog Kit ₹2,799 / ₹2,899 / ₹2,999 (Small / Medium / Large), plus breed kits (Indie, Golden Retriever, Labrador, German Shepherd, Beagle, Shih Tzu). Prices include 18% GST and delivery anywhere in India. Each includes the Pawprints of Love e-book. No prescription medicines or dewormers.`,
     `- [Pawprints of Love e-book](${u('/shopping/pawprints-ebook/')}): Mylopaws' 109-page, day-by-day guide for new pet parents (ISBN 978-93-5776-194-9), ₹249 incl. GST, instant PDF download.`,
     '',

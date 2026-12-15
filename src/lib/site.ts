@@ -7,7 +7,7 @@ export const SITE = {
   vision: 'Creating strong & tightly bonded pawfamilies.',
   verticals: 'Travel. Dermacare. Homes. Shopping.',
   description:
-    'Mylopaws is a Bangalore pet solutions platform: dedicated pet-friendly cabs, specialist skin and fur Dermacare therapies, home-style cat boarding (Homes) and a pet store that delivers (Shopping).',
+    'Mylopaws is a Bangalore pet solutions platform: dedicated pet-friendly cabs, specialist skin and fur Dermacare therapies, trusted home cat boarding through curated boarders (Homes) and a pet store that delivers (Shopping).',
   email: 'customercare@mylopaws.com',
   locale: 'en_IN',
   themeColor: '#681947',
@@ -27,6 +27,33 @@ export const CONTACT = {
     lat: 12.9073152,
     lng: 77.692928,
   },
+} as const;
+
+/** Business facts stated on the site and in schema. */
+export const COMPANY = {
+  legalName: 'Prescom Technologies Private Limited',
+  foundingDate: '2021-10-04',
+  founded: '4 October 2021',
+} as const;
+
+/** Mylopaws Travel fares. Distance is measured from pick-up to drop. */
+export const FARES = {
+  oneWayPerKm: 50,
+  roundTripPerKm: 65,
+  waitingPerHour: 100,
+} as const;
+
+/** Dermacare first-visit offer at the HSR Layout salon. */
+export const DERMACARE_OFFER = { name: 'Full Grooming, first visit', price: 1299 } as const;
+
+/** Retail drug sale licences (Drugs & Cosmetics Act, 1940), Drugs Control Department, Karnataka. */
+export const DRUG_LICENCE = {
+  holder: 'Prescom Technologies Private Limited',
+  issuer: 'Assistant Drugs Controller, Drugs Control Department, Bangalore Circle 6, Karnataka',
+  form20: 'KA-B62-271350',
+  form21: 'KA-B62-271351',
+  validFrom: '4 January 2025',
+  retentionDue: '3 January 2030',
 } as const;
 
 export const SHOP_WHATSAPP = '919071091699';
@@ -54,7 +81,7 @@ export const VISION = 'Creating strong & tightly bonded pawfamilies.';
 export const SOLUTIONS = [
   { key: 'travel', href: '/travel/', name: 'Travel', short: 'Pet-friendly cabs, city & outstation' },
   { key: 'dermacare', href: '/dermacare/', name: 'Dermacare', short: 'Skin & fur therapies' },
-  { key: 'homes', href: '/homes/', name: 'Homes', short: 'Home-style cat boarding' },
+  { key: 'homes', href: '/homes/', name: 'Homes', short: 'Curated home cat boarders' },
   { key: 'shopping', href: '/shopping/', name: 'Shopping', short: 'Pet supplies, delivered' },
 ] as const;
 

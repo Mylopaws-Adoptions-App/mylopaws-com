@@ -3,7 +3,7 @@ import { QuickAnswer, CtaBand, Faq, JsonLd, PageHero, Photo, Slot, faqSchema, ph
 import { EXTRA_PET_OFF, HOME_VISIT, inr } from '@/lib/plans';
 import { Arrow, Clock, Pin } from '@/components/Icons';
 import { THERAPIES } from '@/lib/therapies';
-import { CONTACT, bookLink } from '@/lib/site';
+import { CONTACT, DERMACARE_OFFER, bookLink } from '@/lib/site';
 import { breadcrumbSchema, dermacareSchema, meta } from '@/lib/seo';
 import { SocialHub } from '@/components/Social';
 import { PlanFinder } from '@/components/PlanFinder';
@@ -11,7 +11,7 @@ import { VetSpotlight, vetPersonSchema } from '@/components/Vet';
 
 export const metadata = meta({
   title: 'Mylopaws Dermacare: Skin & Fur Specialists for Pets',
-  description: '12 specialist skin and fur therapies for dogs and cats in Bangalore: ticks, infections, allergies, dandruff, shedding. HSR Layout salon and doorstep.',
+  description: 'Skin and fur therapies for dogs and cats in HSR Layout, Bangalore: ticks, allergies, shedding. First-visit Full Grooming ₹1,299 at the salon.',
   path: '/dermacare/',
 });
 
@@ -23,6 +23,7 @@ const GROUPS = [
 ];
 
 const FAQ = [
+  { q: 'Is there a first-visit offer?', a: `Yes. Full Grooming costs ₹${DERMACARE_OFFER.price.toLocaleString('en-IN')} for your pet’s first visit at our HSR Layout salon. Book on WhatsApp at ${CONTACT.dermacare.phone}.` },
   { q: 'How is Dermacare different from grooming?', a: 'Grooming tidies fur. Dermacare starts with the skin: we assess what is causing itching, smell, flakes or shedding, and pick the therapy that treats it.' },
   { q: 'Which therapy does my pet need?', a: 'You do not have to know. Book a session and our specialist assesses your pet first, then recommends the right therapy.' },
   { q: 'Do you come home?', a: 'Yes, doorstep sessions are available in many areas of Bangalore. Our salon in HSR Layout is best for longer therapies.' },
@@ -45,8 +46,9 @@ export default function DermacarePage() {
           <a className="btn btn-primary" href={bookLink('dermacare')}>Book a therapy <Arrow /></a>
           <a className="btn btn-ghost" href="#therapies">See all 12 therapies</a>
         </div>
+        <p style={{ marginTop: 18, fontWeight: 600 }}>First visit at our salon: Full Grooming for ₹{DERMACARE_OFFER.price.toLocaleString('en-IN')}.</p>
       </PageHero>
-      <QuickAnswer q="Where can I get dog skin treatment in Bangalore?">Mylopaws Dermacare offers {THERAPIES.length} specialist skin and fur therapies for dogs and cats, for ticks and fleas, skin infections, allergies, hair fall and dull coats. Sessions run at the HSR Layout salon or at your home, Monday to Saturday, booked on WhatsApp at +91 91489 35441.</QuickAnswer>
+      <QuickAnswer q="Where can I get dog skin treatment in Bangalore?">Mylopaws Dermacare offers {THERAPIES.length} specialist skin and fur therapies for dogs and cats, for ticks and fleas, skin infections, allergies, hair fall and dull coats. Sessions run at the HSR Layout salon or at your home, Monday to Saturday, booked on WhatsApp at {CONTACT.dermacare.phone}. First visit at the salon: Full Grooming for ₹{DERMACARE_OFFER.price.toLocaleString('en-IN')}.</QuickAnswer>
 
       <section className="section">
         <div className="wrap split">
