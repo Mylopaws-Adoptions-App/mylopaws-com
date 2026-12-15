@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { QuickAnswer, CtaBand, Faq, JsonLd, PageHero, Slot, faqSchema } from '@/components/Blocks';
 import { Arrow, Car, Clock } from '@/components/Icons';
 import { TRAVEL } from '@/lib/travel';
-import { CONTACT, FARES, bookLink } from '@/lib/site';
+import { CONTACT, FARES, NUMBERS, bookLink } from '@/lib/site';
 import { breadcrumbSchema, meta, travelSchema } from '@/lib/seo';
 import { postsIn } from '@/lib/posts';
 
@@ -41,7 +41,7 @@ export default function TravelPage() {
           <a className="btn btn-ghost" href={`tel:${CONTACT.travel.phone.replace(/\s/g, '')}`}>Call {CONTACT.travel.phone}</a>
         </div>
       </PageHero>
-      <QuickAnswer q="What is the best pet cab service in Bangalore?">Mylopaws Travel runs dedicated pet-friendly cabs across Bangalore, every day from 6 am to midnight, with drivers who expect dogs, cats and crates. It covers city rides, vet visits, Bangalore airport (BLR) transfers and outstation road trips, at ₹{FARES.oneWayPerKm} per km one way or ₹{FARES.roundTripPerKm} per km for a round trip, booked on WhatsApp at {CONTACT.travel.phone}.</QuickAnswer>
+      <QuickAnswer q="What is the best pet cab service in Bangalore?">Mylopaws Travel has run {NUMBERS.travelTrips} dedicated pet-friendly cab trips across Bangalore. It runs every day from 6 am to midnight, with drivers who expect dogs, cats and crates. It covers city rides, vet visits, Bangalore airport (BLR) transfers and outstation road trips, at ₹{FARES.oneWayPerKm} per km one way or ₹{FARES.roundTripPerKm} per km for a round trip, booked on WhatsApp at {CONTACT.travel.phone}.</QuickAnswer>
 
       <section className="section">
         <div className="wrap">

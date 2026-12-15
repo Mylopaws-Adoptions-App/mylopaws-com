@@ -3,7 +3,7 @@ import { QuickAnswer, CtaBand, Faq, JsonLd, PageHero, Photo, Slot, faqSchema, ph
 import { EXTRA_PET_OFF, HOME_VISIT, inr } from '@/lib/plans';
 import { Arrow, Clock, Pin } from '@/components/Icons';
 import { THERAPIES } from '@/lib/therapies';
-import { CONTACT, DERMACARE_OFFER, bookLink } from '@/lib/site';
+import { CONTACT, DERMACARE_OFFER, NUMBERS, bookLink } from '@/lib/site';
 import { breadcrumbSchema, dermacareSchema, meta } from '@/lib/seo';
 import { SocialHub } from '@/components/Social';
 import { PlanFinder } from '@/components/PlanFinder';
@@ -48,7 +48,7 @@ export default function DermacarePage() {
         </div>
         <p style={{ marginTop: 18, fontWeight: 600 }}>First visit at our salon: Full Grooming for ₹{DERMACARE_OFFER.price.toLocaleString('en-IN')}.</p>
       </PageHero>
-      <QuickAnswer q="Where can I get dog skin treatment in Bangalore?">Mylopaws Dermacare offers {THERAPIES.length} specialist skin and fur therapies for dogs and cats, for ticks and fleas, skin infections, allergies, hair fall and dull coats. Sessions run at the HSR Layout salon or at your home, Monday to Saturday, booked on WhatsApp at {CONTACT.dermacare.phone}. First visit at the salon: Full Grooming for ₹{DERMACARE_OFFER.price.toLocaleString('en-IN')}.</QuickAnswer>
+      <QuickAnswer q="Where can I get dog skin treatment in Bangalore?">Mylopaws Dermacare offers {THERAPIES.length} specialist skin and fur therapies for dogs and cats ({NUMBERS.dermacareSessions} therapies and groomings done so far), for ticks and fleas, skin infections, allergies, hair fall and dull coats. Sessions run at the HSR Layout salon or at your home, Monday to Saturday, booked on WhatsApp at {CONTACT.dermacare.phone}. First visit at the salon: Full Grooming for ₹{DERMACARE_OFFER.price.toLocaleString('en-IN')}.</QuickAnswer>
 
       <section className="section">
         <div className="wrap split">

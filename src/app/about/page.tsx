@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CtaBand, PageHero, Slot, JsonLd } from '@/components/Blocks';
 import { Arrow } from '@/components/Icons';
-import { bookLink } from '@/lib/site';
+import { COMPANY, NUMBERS, bookLink } from '@/lib/site';
 import { breadcrumbSchema, meta } from '@/lib/seo';
 
 export const metadata = meta({
@@ -35,12 +35,25 @@ export default function AboutPage() {
           <Slot src="/images/pawfamily.webp" alt="A pawfamily" caption="Bringing solutions for pawfamilies." />
         </div>
       </section>
+      <section className="section tight">
+        <div className="wrap">
+          <div className="eyebrow">Mylopaws in numbers</div>
+          <h2>Trusted by Bangalore&rsquo;s <em>pawfamilies</em> since 2021.</h2>
+          <p className="lead">Mylopaws is a brand of {COMPANY.legalName}, founded on {COMPANY.founded} in HSR Layout, Bengaluru. To date ({NUMBERS.asOf}):</p>
+          <div className="stats" style={{ marginTop: 20 }}>
+            <div className="stat"><b>{NUMBERS.travelTrips}</b><span>pet cab trips with Mylopaws Travel</span></div>
+            <div className="stat"><b>{NUMBERS.dermacareSessions}</b><span>Dermacare therapies &amp; groomings</span></div>
+            <div className="stat"><b>{NUMBERS.shopOrders}</b><span>shop orders delivered</span></div>
+            <div className="stat"><b>{NUMBERS.googleRating}&#9733;</b><span>on Google, from {NUMBERS.googleReviews} reviews</span></div>
+          </div>
+        </div>
+      </section>
       <section className="section alt">
         <div className="wrap">
           <div className="section-head">
             <div>
               <div className="eyebrow">What we do</div>
-              <h2>One platform, <em>three</em> verticals.</h2>
+              <h2>One platform, <em>four</em> solutions.</h2>
             </div>
           </div>
           <div className="grid grid-3">

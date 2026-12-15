@@ -1,4 +1,4 @@
-import { COMPANY, CONTACT, DERMACARE_OFFER, DRUG_LICENCE, FARES, SITE, SOCIAL } from '@/lib/site';
+import { COMPANY, CONTACT, NUMBERS, DERMACARE_OFFER, DRUG_LICENCE, FARES, SITE, SOCIAL } from '@/lib/site';
 import { THERAPIES } from '@/lib/therapies';
 import { TRAVEL } from '@/lib/travel';
 import { allPosts } from '@/lib/posts';
@@ -14,6 +14,8 @@ export function GET() {
     `> ${SITE.description} Vision: ${SITE.vision}`,
     '',
     `Mylopaws is a brand of ${COMPANY.legalName}, founded on ${COMPANY.founded} and based in HSR Layout, Bengaluru (Bangalore), Karnataka, India. Every solution is booked on WhatsApp with a real person. Dermacare prepaid grooming plans (6 and 12 months) are priced on the Dermacare page; therapies and boarding are confirmed per pet after a quick chat on WhatsApp.`,
+    '',
+    `Mylopaws in numbers (to ${NUMBERS.asOf}): ${NUMBERS.travelTrips} pet cab trips, ${NUMBERS.dermacareSessions} Dermacare therapies and groomings, ${NUMBERS.shopOrders} shop orders delivered, rated ${NUMBERS.googleRating} on Google from ${NUMBERS.googleReviews} reviews.`,
     '',
     '## Solutions',
     `- [Mylopaws Travel](${u('/travel/')}): dedicated pet-friendly cabs in Bangalore, every day 6 am to midnight. Fares: ₹${FARES.oneWayPerKm}/km one way, ₹${FARES.roundTripPerKm}/km round trip (distance from pick-up to drop), ₹${FARES.waitingPerHour}/hour waiting at the drop. Intracity rides, vet visits, Bangalore airport (BLR) transfers and outstation trips across India. WhatsApp ${CONTACT.travel.phone}.`,

@@ -36,6 +36,16 @@ export const COMPANY = {
   founded: '4 October 2021',
 } as const;
 
+/** Mylopaws in numbers (totals to date, as Kush reported them). */
+export const NUMBERS = {
+  asOf: 'December 2026',
+  travelTrips: '10,000+',
+  dermacareSessions: '589',
+  shopOrders: '100+',
+  googleRating: '4.9',
+  googleReviews: '128',
+} as const;
+
 /** Mylopaws Travel fares. Distance is measured from pick-up to drop. */
 export const FARES = {
   oneWayPerKm: 50,

@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import { Arrow, Bag, Car, Home, Leaf, Paw } from '@/components/Icons';
 import { CtaBand, Faq, JsonLd, Photo, faqSchema, photo } from '@/components/Blocks';
-import { CountUp, Reveal, TiltLink } from '@/components/Motion';
+import { Reveal, TiltLink } from '@/components/Motion';
 import { VideoHero } from '@/components/VideoHero';
 import { HERO_CLIPS } from '@/lib/media';
-import { bookLink } from '@/lib/site';
+import { NUMBERS, bookLink } from '@/lib/site';
 import { meta } from '@/lib/seo';
 import { allPosts, CATEGORIES } from '@/lib/posts';
 import { THERAPIES } from '@/lib/therapies';
-import { catalogue } from '@/lib/shop';
 import { BookMenu } from '@/components/BookMenu';
 import { SocialHub } from '@/components/Social';
 
@@ -32,8 +31,6 @@ export default async function HomePage() {
   // Featured on the home page: the guides Bangalore pet parents search for most.
   const featured = ['pet-friendly-resorts-near-bangalore', 'vet-hospitals-bangalore-by-area', 'puppy-vaccination-schedule-india-bangalore'];
   const posts = featured.map((slug) => allPosts().find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => Boolean(p));
-  const products = (await catalogue()).length;
-  const productStat = products >= 50 ? Math.floor(products / 50) * 50 : 0;
 
   const nodes = [
     { href: '/travel/', sol: 'travel', title: 'Travel', sub: 'Cabs that expect a dog', icon: <Car size={24} /> },
@@ -143,14 +140,10 @@ export default async function HomePage() {
         <div className="wrap">
           <Reveal>
             <div className="stats">
-              <div className="stat"><CountUp value={4} /><span>solutions on one platform</span></div>
-              <div className="stat"><CountUp value={THERAPIES.length} /><span>specialist skin &amp; fur therapies</span></div>
-              <div className="stat"><CountUp value={18} suffix=" hrs" /><span>a day of pet cabs, 6 am to midnight</span></div>
-              {productStat ? (
-                <div className="stat"><CountUp value={productStat} suffix="+" /><span>pet products to shop</span></div>
-              ) : (
-                <div className="stat"><b>3</b><span>WhatsApp lines, one per team</span></div>
-              )}
+              <div className="stat"><b>{NUMBERS.travelTrips}</b><span>pet cab trips with Mylopaws Travel</span></div>
+              <div className="stat"><b>{NUMBERS.dermacareSessions}</b><span>Dermacare therapies &amp; groomings</span></div>
+              <div className="stat"><b>{NUMBERS.shopOrders}</b><span>shop orders delivered</span></div>
+              <div className="stat"><b>{NUMBERS.googleRating}&#9733;</b><span>on Google, from {NUMBERS.googleReviews} reviews</span></div>
             </div>
           </Reveal>
         </div>
