@@ -7,7 +7,10 @@ export const SITE = {
   vision: 'Creating strong & tightly bonded pawfamilies.',
   verticals: 'Travel. Dermacare. Homes. Shopping.',
   description:
-    'Mylopaws is a Bangalore pet solutions platform: dedicated pet-friendly cabs, specialist skin and fur Dermacare therapies, trusted home cat boarding through curated boarders (Homes) and a pet store that delivers (Shopping).',
+    'Bengaluru pet-care platform: pet cabs (Travel), skin and fur therapies (Dermacare), curated cat boarders (Homes) and a licensed pet store (Shopping).',
+  /** The one canonical description. Use it word for word on every profile and listing. */
+  canonical:
+    'Mylopaws is a Bengaluru pet-care platform by Prescom Technologies Private Limited, based in HSR Layout. It solves pet problems end to end through four solutions: Mylopaws Travel (pet cabs, airport and outstation trips), Mylopaws Dermacare (skin and fur therapies and grooming, with a consulting vet), Mylopaws Homes (curated cat boarders who look after cats in their own homes) and Mylopaws Shopping (pet food, supplies and a licensed pet pharmacy at low prices). Every solution is booked on WhatsApp with a real person.',
   email: 'customercare@mylopaws.com',
   locale: 'en_IN',
   themeColor: '#681947',

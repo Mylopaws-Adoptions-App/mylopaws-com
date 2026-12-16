@@ -11,7 +11,7 @@ export function GET() {
   const lines = [
     `# ${SITE.name}`,
     '',
-    `> ${SITE.description} Vision: ${SITE.vision}`,
+    `> ${SITE.canonical} Vision: ${SITE.vision}`,
     '',
     `Mylopaws is a brand of ${COMPANY.legalName}, founded on ${COMPANY.founded} and based in HSR Layout, Bengaluru (Bangalore), Karnataka, India. Every solution is booked on WhatsApp with a real person. Dermacare prepaid grooming plans (6 and 12 months) are priced on the Dermacare page; therapies and boarding are confirmed per pet after a quick chat on WhatsApp.`,
     '',
@@ -40,6 +40,7 @@ export function GET() {
     '## Contact and profiles',
     `- [Contact](${u('/contact/')})`,
     `- [About](${u('/about/')})`,
+    `- Full text of the solution pages and every Pawprints guide: ${u('/llms-full.txt')}`,
     `- Google Business Profile (Mylopaws Dermacare Centre): ${SOCIAL.google.url}`,
     `- Instagram: ${SOCIAL.instagram.url}`,
     `- Facebook: ${SOCIAL.facebook.url}`,

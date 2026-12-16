@@ -10,7 +10,7 @@ import { VetNote } from '@/components/Vet';
 import { THERAPIES, therapyBySlug, type Therapy } from '@/lib/therapies';
 import { TRAVEL, travelBySlug, type TravelService } from '@/lib/travel';
 import { allPosts, postBySlug, CATEGORIES, fmtDate, type Post } from '@/lib/posts';
-import { SITE, CONTACT, bookLink } from '@/lib/site';
+import { SITE, COMPANY, CONTACT, bookLink } from '@/lib/site';
 import { breadcrumbSchema, meta, serviceSchema } from '@/lib/seo';
 
 const hasImage = (src?: string) => !!src && (src.startsWith('http') || fs.existsSync(path.join(process.cwd(), 'public', src)));
@@ -285,6 +285,13 @@ function PostPage({ p }: { p: Post }) {
               </figure>
             )}
             <article className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
+            <aside className="card" style={{ marginTop: 32 }} aria-label="About this guide">
+              <h2 style={{ fontSize: '1.1rem', margin: '0 0 8px' }}>About this guide</h2>
+              <p style={{ margin: 0 }}>
+                Written by the Mylopaws team{p.reviewedBy ? <>, reviewed and approved by {p.reviewedBy}{p.reviewedOn ? ` on ${fmtDate(p.reviewedOn)}` : ''}</> : null}. Last updated {fmtDate(p.updated ?? p.date)}.{' '}
+                <Link href="/about/">Mylopaws</Link> is a Bengaluru pet-care platform by {COMPANY.legalName}, running pet cabs, skin and fur therapies, curated cat boarders and a licensed pet store since 2021.
+              </p>
+            </aside>
             {p.tags?.length ? (
               <ul className="post-tags" aria-label="Topics">
                 {p.tags.map((t) => <li key={t}>{t}</li>)}

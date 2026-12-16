@@ -4,7 +4,7 @@ import { CtaBand, Faq, JsonLd, Photo, faqSchema, photo } from '@/components/Bloc
 import { Reveal, TiltLink } from '@/components/Motion';
 import { VideoHero } from '@/components/VideoHero';
 import { HERO_CLIPS } from '@/lib/media';
-import { NUMBERS, bookLink } from '@/lib/site';
+import { NUMBERS, SITE, bookLink } from '@/lib/site';
 import { meta } from '@/lib/seo';
 import { allPosts, CATEGORIES } from '@/lib/posts';
 import { THERAPIES } from '@/lib/therapies';
@@ -20,7 +20,7 @@ export const metadata = meta({
 });
 
 const FAQ = [
-  { q: 'What is Mylopaws?', a: 'Mylopaws is a Bangalore pet solutions platform. Our vision is creating strong and tightly bonded pawfamilies, so we solve the moments that get in the way: getting your pet somewhere, keeping their skin and fur healthy, caring for them when you travel, and getting the right products to your door.' },
+  { q: 'What is Mylopaws?', a: `${SITE.canonical} Our vision: ${SITE.vision}` },
   { q: 'Which areas of Bangalore do you serve?', a: 'Mylopaws Travel covers all of Bangalore and outstation trips across India. Dermacare runs from our salon in HSR Layout, with doorstep sessions in many areas. Homes is in Bangalore, and Mylopaws Shopping delivers across the city.' },
   { q: 'How do I book?', a: 'Message the right team on WhatsApp: Travel on +91 90366 08453, Dermacare on +91 91489 35441, and Homes or Shopping on +91 90710 91699. A real person replies and confirms everything with you.' },
   { q: 'How much does it cost?', a: 'Dermacare grooming plans are listed with prices on the Dermacare page, with a plan finder that shows what you save. Cab trips, therapies and boarding depend on your pet, route and needs, so we quote on WhatsApp once we know the details.' },

@@ -45,7 +45,7 @@ export const orgSchema = {
   logo: `${SITE.url}/images/mylopaws-logo.png`,
   email: SITE.email,
   slogan: `${SITE.tagline} ${SITE.verticals}`,
-  description: SITE.description,
+  description: SITE.canonical,
   areaServed: { '@type': 'City', name: 'Bengaluru' },
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', postalCode: '560102', addressCountry: 'IN' },
   hasCredential: [

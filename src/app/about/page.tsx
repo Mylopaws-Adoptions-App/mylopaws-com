@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { CtaBand, PageHero, Slot, JsonLd } from '@/components/Blocks';
+import { CtaBand, PageHero, QuickAnswer, Slot, JsonLd } from '@/components/Blocks';
 import { Arrow } from '@/components/Icons';
-import { COMPANY, NUMBERS, bookLink } from '@/lib/site';
+import { COMPANY, NUMBERS, SITE, bookLink } from '@/lib/site';
 import { breadcrumbSchema, meta } from '@/lib/seo';
 
 export const metadata = meta({
@@ -19,6 +19,7 @@ export default function AboutPage() {
         title={<>We started with the <em>everyday</em> problems.</>}
         lead="A cab that refuses your dog. Itching that a bath doesn’t fix. Nobody you trust when you have to travel. Mylopaws exists to solve the ordinary, frustrating parts of raising a pet in Bangalore."
       />
+      <QuickAnswer q="What is Mylopaws?">{SITE.canonical}</QuickAnswer>
       <section className="section">
         <div className="wrap split">
           <div>
