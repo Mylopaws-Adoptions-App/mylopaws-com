@@ -10,7 +10,8 @@ import { VetNote } from '@/components/Vet';
 import { THERAPIES, therapyBySlug, type Therapy } from '@/lib/therapies';
 import { TRAVEL, travelBySlug, type TravelService } from '@/lib/travel';
 import { allPosts, postBySlug, CATEGORIES, fmtDate, type Post } from '@/lib/posts';
-import { SITE, COMPANY, CONTACT, bookLink } from '@/lib/site';
+import { SITE, COMPANY, CONTACT, DERMACARE_OFFER, bookLink } from '@/lib/site';
+import { THERAPY_COMMON_FAQ } from '@/lib/therapies';
 import { breadcrumbSchema, meta, serviceSchema } from '@/lib/seo';
 
 const hasImage = (src?: string) => !!src && (src.startsWith('http') || fs.existsSync(path.join(process.cwd(), 'public', src)));
@@ -97,7 +98,7 @@ function TherapyPage({ t }: { t: Therapy }) {
             <p><strong>Session:</strong> {t.duration}</p>
             <p><strong>How often:</strong> {t.rhythm}</p>
             <p><strong>Where:</strong> Our salon in HSR Layout, or at your door in many areas of Bangalore.</p>
-            <p><strong>Price:</strong> Quoted on WhatsApp after a quick chat about your pet.</p>
+            <p><strong>Price:</strong> Quoted on WhatsApp after a quick chat about your pet. First visit at our salon: Full Grooming for ₹{DERMACARE_OFFER.price.toLocaleString('en-IN')}.</p>
           </div>
         </div>
       </section>
@@ -125,10 +126,14 @@ function TherapyPage({ t }: { t: Therapy }) {
             <div className="eyebrow">What to expect</div>
             <h2>After the <em>session.</em></h2>
             <ul className="ticks">{t.expect.map((s) => <li key={s}>{s}</li>)}</ul>
+            <div className="card" style={{ marginTop: 20 }}>
+              <h3>When to see a vet instead</h3>
+              <p>A therapy cares for the skin and coat; it does not replace a vet. See a vet first if your pet has open or bleeding wounds, a fever, is not eating, is unusually tired, has pale gums or dark urine after a tick bite, or is losing hair fast. Our consulting vet takes video consults every day on <a href={`https://wa.me/${CONTACT.vet.wa}`}>WhatsApp {CONTACT.vet.phone}</a>.</p>
+            </div>
           </div>
           <div>
             <div className="eyebrow">Questions</div>
-            <Faq items={t.faq} />
+            <Faq items={[...t.faq, ...THERAPY_COMMON_FAQ]} />
           </div>
         </div>
       </section>
@@ -161,7 +166,7 @@ function TherapyPage({ t }: { t: Therapy }) {
       <JsonLd
         data={[
           serviceSchema(t.name, `/${t.slug}/`, t.description, `${SITE.url}/dermacare/#business`),
-          faqSchema(t.faq),
+          faqSchema([...t.faq, ...THERAPY_COMMON_FAQ]),
           breadcrumbSchema([{ name: 'Dermacare', path: '/dermacare/' }, { name: t.name, path: `/${t.slug}/` }]),
         ]}
       />
@@ -203,7 +208,7 @@ function TravelPage({ t }: { t: TravelService }) {
           </div>
           <div>
             <div className="eyebrow">Questions</div>
-            <Faq items={t.faq} />
+            <Faq items={[...t.faq, ...THERAPY_COMMON_FAQ]} />
           </div>
         </div>
       </section>
@@ -228,7 +233,7 @@ function TravelPage({ t }: { t: TravelService }) {
         href={bookLink('travel')}
         label="Book a pet cab"
       />
-      <JsonLd data={[serviceSchema(t.name, `/${t.slug}/`, t.description, `${SITE.url}/travel/#service`), faqSchema(t.faq), breadcrumbSchema([{ name: 'Travel', path: '/travel/' }, { name: t.name, path: `/${t.slug}/` }])]} />
+      <JsonLd data={[serviceSchema(t.name, `/${t.slug}/`, t.description, `${SITE.url}/travel/#service`), faqSchema([...t.faq, ...THERAPY_COMMON_FAQ]), breadcrumbSchema([{ name: 'Travel', path: '/travel/' }, { name: t.name, path: `/${t.slug}/` }])]} />
     </>
   );
 }

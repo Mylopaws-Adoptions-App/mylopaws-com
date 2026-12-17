@@ -30,6 +30,8 @@ This guide brings together **65+ pet-friendly resorts, farm stays and villas** w
 
 Need a ride there? [Mylopaws Travel](/travel/) runs dedicated pet cabs for intracity and outstation trips. Our drivers have made **over 5,700 pet-cab trips since 2023** — the section below shows where Bangalore's pet parents actually go.
 
+> **Getting there with your pet.** No car, or don't want to drive? [Mylopaws Travel](/travel/) pet cabs take dogs and cats to any resort on this list: ₹50 per km one way, ₹65 per km for a round trip, every day 6 am to midnight. Route guides: [Coorg](/pet-cab-bangalore-to-coorg/) · [Chikmagalur](/pet-cab-bangalore-to-chikmagalur/) · [Ooty](/pet-cab-bangalore-to-ooty/) · [Mysuru](/pet-cab-bangalore-to-mysuru/). [Book on WhatsApp](https://wa.me/919036608453?text=Hi%20Mylopaws%20Travel%2C%20I%20need%20a%20pet%20cab%20to%20a%20resort.).
+
 ## How to use this guide
 
 | If you want… | Look at |

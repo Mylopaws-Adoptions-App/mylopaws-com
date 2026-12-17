@@ -31,6 +31,8 @@ Bangalore pet parents have it good. Some of India's most beautiful hill escapes 
 
 Looking for something closer — a one-night farm stay within 1–3 hours of the city? See our [65+ pet-friendly stays near Bangalore](/pet-friendly-resorts-near-bangalore/).
 
+> **Getting there with your pet.** No car, or don't want to drive? [Mylopaws Travel](/travel/) pet cabs take dogs and cats to any resort on this list: ₹50 per km one way, ₹65 per km for a round trip, every day 6 am to midnight. Route guides: [Coorg](/pet-cab-bangalore-to-coorg/) · [Chikmagalur](/pet-cab-bangalore-to-chikmagalur/) · [Ooty](/pet-cab-bangalore-to-ooty/) · [Mysuru](/pet-cab-bangalore-to-mysuru/). [Book on WhatsApp](https://wa.me/919036608453?text=Hi%20Mylopaws%20Travel%2C%20I%20need%20a%20pet%20cab%20to%20a%20resort.).
+
 ## First — the 5-question booking test
 
 "Pet-friendly" still means different things at different properties. Before booking any resort, ask these five questions over WhatsApp or email. A property that hesitates on any of them is one to skip.

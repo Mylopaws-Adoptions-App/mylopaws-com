@@ -18,6 +18,13 @@ export type Therapy = {
   faq: { q: string; a: string }[];
 };
 
+/** FAQs that apply to every therapy page, added after each therapy's own FAQs. */
+export const THERAPY_COMMON_FAQ: { q: string; a: string }[] = [
+  { q: 'Where is the therapy done?', a: 'At the Mylopaws Dermacare salon in HSR Layout, Bengaluru, or at your home. Sessions run Monday to Saturday, 11 am to 6 pm.' },
+  { q: 'How much does it cost?', a: 'Prices depend on your pet’s size, coat and skin, so we quote on WhatsApp at +91 91489 35441 after a quick chat. On a first visit to the salon, Full Grooming costs ₹1,299.' },
+  { q: 'Does a vet check my pet?', a: 'If your pet’s skin needs medical treatment, we suggest a video consult with Mylopaws’ consulting vet first, every day from 9:30 am to 8:30 pm. Therapies then support the vet’s treatment.' },
+];
+
 export const THERAPIES: Therapy[] = [
   {
     slug: 'therapy-skin-infection-recovery',
