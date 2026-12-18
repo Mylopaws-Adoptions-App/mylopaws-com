@@ -15,7 +15,8 @@ export const metadata = meta({
 const FAQ = [
   { q: 'Why not just take a regular cab?', a: 'Many ride-hailing drivers refuse or cancel when they see a pet, and their cars are not prepared for one. Our cabs are booked for pets, every time.' },
   { q: 'What are your hours?', a: 'Every day from 6 am to midnight. For earlier or later trips, ask us and we will try to arrange it.' },
-  { q: 'Can I travel with my pet?', a: 'Yes, most pet parents ride along. We can also take your pet alone to the salon, boarding or family.' },
+  { q: 'Can I travel with my pet?', a: 'Yes, most pet parents ride along. We can also take your pet alone to the salon, boarding, the vet or family.' },
+  { q: 'Can you take my pet alone, without me?', a: 'Yes. Mylopaws Travel does solo pet rides: we pick your pet up and hand them over at boarding, the groomer, the vet or family. Ride-hailing pet options such as Uber Pet and Rapido pet autos need you to ride along.' },
   { q: 'How much does a pet cab cost?', a: `₹${FARES.oneWayPerKm} per km for a one-way trip and ₹${FARES.roundTripPerKm} per km for a round trip, with distance measured from pick-up to drop. Waiting at the drop, if you need it, is ₹${FARES.waitingPerHour} per hour. A 10 km one-way ride costs ₹${10 * FARES.oneWayPerKm}. We confirm the fare on WhatsApp before the trip.` },
   { q: 'Do you go outside Bangalore?', a: 'Yes, anywhere in India by road, from weekend getaways to full relocations.' },
   { q: 'Do you carry cats and other pets?', a: 'Yes: dogs, cats and small pets. Cats should travel in a carrier.' },

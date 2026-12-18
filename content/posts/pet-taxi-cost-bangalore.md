@@ -1,7 +1,7 @@
 ---
 title: "Pet Taxi Cost in Bangalore (2026): Fares, Uber Pet and What You Actually Pay"
 seoTitle: "Pet Taxi Cost in Bangalore (2026): Fares Compared"
-description: "What a pet taxi costs in Bangalore in 2026: per-km fares, package rates, Uber Pet, airport and outstation examples, and what changes the price."
+description: "Pet taxi cost in Bangalore (2026): per-km fares, Uber Pet and Rapido pet autos compared, solo pet rides, airport and outstation examples."
 excerpt: "Per-km fares, hourly packages and Uber Pet compared, with worked examples for a vet visit, an airport run and a Coorg trip."
 date: 2026-12-18
 category: travel
@@ -18,8 +18,12 @@ tags:
 faq:
   - q: "How much does a pet taxi cost in Bangalore?"
     a: "Mylopaws Travel charges ₹50 per km for a one-way trip and ₹65 per km for a round trip, measured from pick-up to drop, with waiting at ₹100 per hour. A 10 km vet visit one way costs ₹500. Other operators sell hourly packages instead, so compare the total for your trip."
-  - q: "Is Uber Pet cheaper than a pet cab?"
-    a: "For short city rides with one small, calm pet, Uber Pet can work well. It is reserve-only, carries one dog or cat per ride, and costs more than a regular Uber. Riders can also be charged a cleaning fee if a pet leaves excessive hair or damages the car. For large dogs, crates, anxious pets, airport runs or outstation trips, a dedicated pet cab is usually the safer choice."
+  - q: "Is Uber Pet a real pet taxi?"
+    a: "Uber Pet matches you with regular Uber driver-partners who opt in to carry one dog or cat, not with pet handlers. In our experience, Uber Pet fares often run close to double a regular ride, and riders can be charged a cleaning fee if a pet leaves excessive hair or damages the car. You also have to ride along: it cannot take your pet alone."
+  - q: "Can a pet taxi take my pet alone, without me?"
+    a: "Mylopaws Travel does solo pet rides: we can take your pet alone to boarding, the groomer, the vet or family, and hand them over at the other end. Uber Pet and Rapido pet autos are for riders travelling with their pet, so they cannot take a pet alone."
+  - q: "What is the cheapest way to travel with a pet in Bangalore?"
+    a: "For a short ride with a small, calm pet that you accompany, a Rapido pet auto is usually the cheapest and quickest to get. For larger dogs, crates, solo pet rides, airport runs or outstation trips, a dedicated pet cab such as Mylopaws Travel is the safer, premium option."
   - q: "How much is a pet cab from Bangalore to the airport?"
     a: "At ₹50 per km one way, a 40 km trip to Kempegowda International Airport costs about ₹2,000. The exact fare depends on your pick-up point."
   - q: "How much does an outstation pet cab cost from Bangalore?"
@@ -28,7 +32,7 @@ faq:
     a: "Distance, whether you need a round trip, waiting time at the drop, and extra help such as a handler for a pet travelling alone. Booking early also helps you get the slot you want."
 ---
 
-**In Bangalore, a dedicated pet taxi costs ₹50 per km one way with Mylopaws Travel, so a 10 km vet visit is ₹500 and a 40 km airport run is about ₹2,000. Some operators sell hourly packages instead, and Uber Pet charges more than a regular Uber, with possible cleaning fees.**
+**In Bangalore, a dedicated pet taxi costs ₹50 per km one way with Mylopaws Travel, so a 10 km vet visit is ₹500 and a 40 km airport run is about ₹2,000. A Rapido pet auto is the cheapest option for short rides with you on board. Uber Pet costs much more than a regular Uber. Only a dedicated pet cab can take your pet alone.**
 
 Prices below were checked in December 2026. Fares reported for other operators come from news coverage and may have changed; confirm with them before you book.
 
@@ -56,20 +60,25 @@ Prices below were checked in December 2026. Fares reported for other operators c
 
 | Option | How it is priced | Good for | Watch out for |
 | --- | --- | --- | --- |
-| [Mylopaws Travel](/travel/) | ₹50/km one way, ₹65/km round trip, ₹100/hour waiting | Any pet, crates, airport and outstation trips | Book ahead for early-morning flights |
-| Uber Pet | App fare, higher than a regular Uber; one dog or cat per ride; reserve 60 minutes to 90 days ahead | Short city rides with one calm, small pet | Cleaning fee if the pet leaves excessive hair or damage; Rs 60 fee for cancelling within 60 minutes of the trip |
+| [Mylopaws Travel](/travel/) | ₹50/km one way, ₹65/km round trip, ₹100/hour waiting | Any pet, crates, **solo pet rides**, airport and outstation trips | Book ahead for early-morning flights |
+| Rapido pet auto | Auto fare in the Rapido app | The cheapest, quickest option for a short ride with a small pet, with you on board | Open auto, no crate space; you must ride along |
+| Uber Pet | App fare, often close to double a regular ride in our experience; one dog or cat per ride; reserve 60 minutes to 90 days ahead | Short city rides with one calm pet, with you on board | Regular Uber driver-partners who opt in, not pet handlers; cleaning fee if the pet leaves excessive hair or damage; Rs 60 fee for cancelling within 60 minutes; cannot take a pet alone |
 | Hourly package operators | Packages such as 4 hours / 40 km (reported from about Rs 1,000–1,200 in 2024) | Several stops in one day | Paying for hours you don't use |
 | Regular taxi | City meter or app fare | Trips where the driver agrees to a pet | Refusals at the door, no crates |
 
-Sources: [Uber India](https://www.uber.com/en-IN/blog/introducing-uber-pet-a-ride-for-all-paws), [Uber Pet in Bengaluru](https://uber.com/en-IN/newsroom/uber-pet-now-in-bangalore), [DNA India](https://dnaindia.com/viral/report-good-news-for-pet-lovers-uber-launches-special-service-to-start-with-bengaluru-3112143), [Techlomedia](https://techlomedia.in/2024/10/uber-launches-pet-friendly-ride-service-uber-pet-in-bengaluru-108797/), [Deccan Herald, October 2024](https://www.deccanherald.com/india/karnataka/bengaluru/bow-wow-here-s-where-you-find-cab-rides-for-your-pets-3237309).
+Sources: [YourStory on Rapido and Uber pet rides in Bengaluru](https://yourstory.com/2025/02/blusmart-launches-pet-travel-service-delhi-gurugram), [Uber India](https://www.uber.com/en-IN/blog/introducing-uber-pet-a-ride-for-all-paws), [Uber Pet in Bengaluru](https://uber.com/en-IN/newsroom/uber-pet-now-in-bangalore), [DNA India](https://dnaindia.com/viral/report-good-news-for-pet-lovers-uber-launches-special-service-to-start-with-bengaluru-3112143), [Techlomedia](https://techlomedia.in/2024/10/uber-launches-pet-friendly-ride-service-uber-pet-in-bengaluru-108797/), [Deccan Herald, October 2024](https://www.deccanherald.com/india/karnataka/bengaluru/bow-wow-here-s-where-you-find-cab-rides-for-your-pets-3237309).
 
-## When Uber Pet is enough, and when it isn't
+## Solo pet rides: when you can't go along
 
-**Uber Pet works well when:**
+Uber Pet and Rapido pet autos are built for you travelling **with** your pet. They cannot take your pet alone. Mylopaws Travel does solo pet rides: we pick your pet up, take them to boarding, the groomer, the vet or family, and hand them over at the other end. It is how many pet parents get their pet to boarding before a flight.
 
-- You have one small or medium dog or cat that is calm in cars.
+## When an app ride is enough, and when it isn't
+
+**A Rapido pet auto or Uber Pet works when:**
+
+- You have one small or medium dog or cat that is calm in vehicles.
 - It is a short city ride, such as to a café or a nearby vet.
-- You can book at least an hour ahead.
+- You are riding along.
 
 **A dedicated pet cab is the better choice when:**
 
@@ -78,6 +87,7 @@ Sources: [Uber India](https://www.uber.com/en-IN/blog/introducing-uber-pet-a-rid
 - You are going to the airport, where a missed flight costs far more than the ride.
 - It is an outstation trip with breaks along the way.
 - Your pet needs a ride to the vet in an emergency.
+- You can't go along, and your pet needs to travel alone.
 
 ## What changes the price
 
