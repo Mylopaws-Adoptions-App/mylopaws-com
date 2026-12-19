@@ -1,3 +1,4 @@
+import { PROBLEMS } from '@/lib/solutions';
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/site';
 import { THERAPIES } from '@/lib/therapies';
@@ -18,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u(KIT_PAGE, 0.8, new Date('2026-12-09')), ...BREEDS.map((b) => u(breedPath(b), 0.7, new Date('2026-12-09'))), u(EBOOK_PAGE, 0.7, new Date('2026-12-09')),
     ...collections(products).map((c) => u(`/shopping/collections/${c.slug}/`, 0.6)),
     ...products.filter((p) => !isRx(p) && sell(p)).map((p) => u(productPath(p.handle), 0.5)),
+    u('/solutions/', 0.8), ...PROBLEMS.map((p) => u(`/solutions/${p.slug}/`, 0.7, new Date('2026-12-19'))),
     u('/pawprints/', 0.7),
     ...Object.keys(CATEGORIES).map((c) => u(`/category/${c}/`, 0.5)),
     ...allPosts().map((p) => u(`/${p.slug}/`, 0.6, new Date(p.updated ?? p.date))),

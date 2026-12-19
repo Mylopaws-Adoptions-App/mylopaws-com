@@ -1,3 +1,4 @@
+import { PROBLEMS } from '@/lib/solutions';
 import { COMPANY, CONTACT, NUMBERS, DERMACARE_OFFER, DRUG_LICENCE, FARES, SITE, SOCIAL } from '@/lib/site';
 import { THERAPIES } from '@/lib/therapies';
 import { TRAVEL } from '@/lib/travel';
@@ -24,6 +25,9 @@ export function GET() {
     `- [Mylopaws Shopping](${u('/shopping/')}): one-stop pet store with delivery across Bangalore — food and treats, grooming, hygiene, tick and flea care, supplements and vet medicines from a licensed pet pharmacy (Karnataka retail drug licences ${DRUG_LICENCE.form20} and ${DRUG_LICENCE.form21}; prescription medicines only against a vet prescription). WhatsApp ${CONTACT.homes.phone}.`,
     `- [Mylopaws Adoption Kits](${u('/shopping/adoption-kit/')}): everything for a new dog's first 30 days in one box. Puppy Kit ₹2,299 / ₹2,399 / ₹2,499 and Adult Dog Kit ₹2,799 / ₹2,899 / ₹2,999 (Small / Medium / Large), plus breed kits (Indie, Golden Retriever, Labrador, German Shepherd, Beagle, Shih Tzu). Prices include 18% GST and delivery anywhere in India. Each includes the Pawprints of Love e-book. No prescription medicines or dewormers.`,
     `- [Pawprints of Love e-book](${u('/shopping/pawprints-ebook/')}): Mylopaws' 109-page, day-by-day guide for new pet parents (ISBN 978-93-5776-194-9), ₹249 incl. GST, instant PDF download.`,
+    '',
+    '## Pet problems and the solutions that help',
+    ...PROBLEMS.map((p) => `- [${p.title}](${u(`/solutions/${p.slug}/`)}): ${p.short}`),
     '',
     '## Travel services',
     ...TRAVEL.map((t) => `- [${t.name}](${u(`/${t.slug}/`)}): ${t.short}`),

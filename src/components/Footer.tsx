@@ -32,6 +32,7 @@ export function Footer() {
           <div>
             <h2 className="foot-h">Read</h2>
             <ul>
+              <li><Link href="/solutions/">Pet problems, solved</Link></li>
               <li><Link href="/pawprints/">Pawprints blog</Link></li>
               <li><Link href="/pet-friendly-resorts-near-bangalore/">Pet-friendly resorts</Link></li>
               <li><Link href="/bangalore-pet-sitters-directory/">Pet sitters directory</Link></li>
