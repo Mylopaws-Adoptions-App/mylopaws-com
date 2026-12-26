@@ -5,7 +5,7 @@
 <title>Own a Mylopaws Dermacare Centre: franchise deck</title>
 <meta name="claude:search" content="A tap-through franchise deck for the Mylopaws Dermacare Centre, a small pet grooming salon with a pet shop in front. Prospective partners see the model, the centre layout, a monthly earnings calculator, setup cost, terms and how to apply. Plum, mint and yellow slides with animated steps.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Run your own neighbourhood pet salon with a Mylopaws shop in front. See the model, the numbers and the terms for founding partners in Bengaluru.">
+<meta name="description" content="Run your own neighbourhood pet salon with a Mylopaws shop in front. See the model, the numbers, the setup and the terms for founding partners in Bengaluru.">
 <meta name="theme-color" content="#681947">
 <link rel="canonical" href="https://mylopaws.com/franchise/">
 <meta property="og:title" content="Own a Mylopaws Dermacare Centre">
@@ -104,6 +104,14 @@ ul.t li::before{content:"";position:absolute;left:0;top:.28em;width:22px;height:
 .mag ul.t li::before,.y ul.t li::before{background:var(--sun)}
 body.P .two{grid-template-columns:1fr;gap:28px;height:auto}body.P .card h3{font-size:54px}
 
+.two.three{grid-template-columns:1fr 330px 1fr;gap:0}
+.sub{font-size:var(--small);font-weight:600;margin:10px 0 0;color:var(--muted)}.mag .sub{color:#f3dbe6}
+.mid{align-self:center;background:var(--sun);border-radius:28px;padding:38px 32px;margin:0 -26px;z-index:2;color:var(--night);text-align:center}
+.mid b{display:block;font-size:34px;font-weight:800;line-height:1.15}.mid span{display:block;font-size:25px;line-height:1.38;font-weight:500;margin-top:14px}
+.three .card{padding:46px 56px}
+body.P .two.three{grid-template-columns:1fr}body.P .mid{margin:-18px 40px}body.P .mid b{font-size:42px}body.P .mid span{font-size:33px}
+body.P .three .card{padding:48px 50px 56px}
+
 /* three lines of income */
 .tri{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:26px;height:100%}
 .tri .card{padding:44px 42px;position:relative;overflow:hidden}
@@ -185,15 +193,15 @@ body.P .fl{grid-template-columns:1fr;gap:6px;padding:22px 0}body.P .fl b{font-si
 /* cost */
 .cost{display:grid;grid-template-columns:560px 1fr;gap:80px;height:100%}
 .cost .huge{font-weight:800;font-size:150px;line-height:.98;letter-spacing:-.055em;color:var(--mag)}
-.bars{display:flex;flex-direction:column;gap:17px}
-.br{display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:center;font-size:27px;font-weight:600}
-.br small{display:block;font-size:22px;color:#5d4a26;font-weight:500}
-.tr{height:58px;position:relative}
+.bars{display:flex;flex-direction:column;gap:56px;padding-top:12px}
+.br{display:grid;grid-template-columns:1fr;gap:12px;font-size:36px;font-weight:700}
+.br small{display:block;font-size:27px;color:#5d4a26;font-weight:500}
+.tr{height:72px;position:relative;font-size:38px}
 .tr i{position:absolute;inset:0 auto 0 0;width:0;border-radius:0 14px 14px 0;background:var(--mag);transition:width 1100ms var(--ease);transition-delay:var(--d,0ms)}
 .shown .tr i{width:var(--w)}
 .tr b{position:absolute;left:calc(var(--w) + 16px);top:50%;transform:translateY(-50%);white-space:nowrap;font-weight:800}
-body.P .cost{grid-template-columns:1fr;gap:44px}body.P .br{grid-template-columns:1fr;gap:6px;font-size:36px}
-body.P .br small{display:inline;font-size:30px;margin-left:12px}body.P .tr{height:46px}body.P .bars{gap:20px}body.P .cost .huge{font-size:170px}
+body.P .cost{grid-template-columns:1fr;gap:44px}body.P .br{font-size:42px}
+body.P .br small{font-size:33px}body.P .tr{height:80px}body.P .cost .huge{font-size:170px}
 
 /* terms */
 .terms{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 60px}
@@ -287,7 +295,7 @@ body.P #s-close h2{font-size:106px}body.P .cta a{font-size:42px;padding:38px 54p
       <h3>Therapies and plans</h3><p>Twelve skin and fur therapies, and prepaid plans that bring pets back.</p><b class="k">Repeat visits, paid upfront</b></div>
     <div class="card s" data-in="scale" style="--d:560ms">
       <svg viewBox="0 0 48 48" fill="none" stroke="#681947" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16h32l-3 26H11L8 16Z"/><path d="M16 21v-7a8 8 0 0 1 16 0v7"/></svg>
-      <h3>Mylopaws Shopping</h3><p>Food, treats and grooming products on your shelves. Anything else is ordered for the customer.</p><b class="k">Retail helps cover rent</b></div>
+      <h3>Mylopaws Shopping</h3><p>We stock your shelves with food, treats and grooming products, and send you website orders from your area.</p><b class="k">Commission on every order you serve</b></div>
   </div></div>
 </section>
 
@@ -350,13 +358,13 @@ body.P #s-close h2{font-size:106px}body.P .cta a{font-size:42px;padding:38px 54p
       <label for="c-g">Groomings a month<output id="o-g"></output><input id="c-g" type="range" min="15" max="80" step="1" value="55"></label>
       <label for="c-b">Average bill<output id="o-b"></output><input id="c-b" type="range" min="1000" max="2200" step="50" value="1500"></label>
       <label for="c-r">Monthly rent<output id="o-r"></output><input id="c-r" type="range" min="10000" max="45000" step="1000" value="20000"></label>
-      <label for="c-s">Shop sales a month<output id="o-s"></output><input id="c-s" type="range" min="0" max="150000" step="5000" value="60000"></label>
+      <label for="c-s">Shop sales a month<output id="o-s"></output><input id="c-s" type="range" min="0" max="300000" step="5000" value="60000"></label>
     </div>
     <div class="res" data-in="scale" style="--d:400ms" id="res" aria-live="polite">
       <div class="k">Left for you, the owner-groomer</div><div class="big num" id="r-net"></div>
       <div class="rows num" id="r-rows"></div>
     </div>
-    <p class="note" data-in style="--d:600ms">A planning tool, not a promise of income. The starting settings are targets, not our HSR centre’s current results. Assumes ₹120 of consumables per grooming, ₹10,000 for power, water and a part-time helper, a 20% shop margin, and 8% royalty and marketing plus GST. Loan repayments and tax are not included.</p>
+    <p class="note" data-in style="--d:600ms">A planning tool, not a promise of income. The starting settings are targets, not our HSR centre’s current results. Assumes ₹120 of consumables per grooming, ₹10,000 for power, water and a part-time helper, 20% commission on shop orders you serve, and 8% royalty and marketing plus GST. If you hire a groomer, take their salary off too. Loan repayments and tax are not included.</p>
   </div></div>
 </section>
 
@@ -365,9 +373,9 @@ body.P #s-close h2{font-size:106px}body.P .cta a{font-size:42px;padding:38px 54p
   <h2 data-in style="--d:100ms">You run the centre. We build the demand and the system.</h2>
   <div class="bd"><div class="two">
     <div class="card mag" data-in="left" style="--d:300ms"><h3>You</h3><ul class="t">
-      <li>Groom, or employ a groomer we have trained</li><li>Find and rent the shop, with our approval of the site</li><li>Keep to the hygiene and handling standards</li><li>Look after pet parents and sell from the shelves</li><li>Record every booking in the Mylopaws system</li></ul></div>
+      <li>Groom, or employ a groomer we have trained</li><li>Find and rent the shop, with our approval of the site</li><li>Keep to the hygiene and handling standards</li><li>Look after pet parents, and pack shop orders for your area</li><li>Record every booking in the Mylopaws system</li></ul></div>
     <div class="card" data-in="left" style="--d:480ms"><h3>Mylopaws</h3><ul class="t">
-      <li>Brand, signage design and a page on mylopaws.com</li><li>Meta and Google ads, with enquiries sent to you</li><li>Training at HSR Layout in therapies and selling</li><li>Shop stock at partner prices, and special orders</li><li>Online vet consults when skin needs a doctor</li></ul></div>
+      <li>Brand, signage design and a page on mylopaws.com</li><li>Meta and Google ads, with enquiries sent to you</li><li>Training at HSR Layout in therapies and selling</li><li>Suppliers, shop stock and billing for every order</li><li>Online vet consults when skin needs a doctor</li></ul></div>
   </div></div>
 </section>
 
@@ -378,10 +386,46 @@ body.P #s-close h2{font-size:106px}body.P .cta a{font-size:42px;padding:38px 54p
     <div class="im" data-in="scale" style="--d:200ms"><img src="cab-dachshund.webp" alt="A dachshund riding in the back of a Mylopaws pet cab"></div>
     <div class="flows">
       <div class="fl" data-in style="--d:350ms"><b>Travel</b><span>Our pet cabs can bring pets to your table when their people are at work.</span></div>
-      <div class="fl" data-in style="--d:470ms"><b>Shopping</b><span>If it is not on your shelf, we deliver it to the customer.</span></div>
+      <div class="fl" data-in style="--d:470ms"><b>Shopping</b><span>Website orders from your area come to you. If it is not on your shelf, we send it.</span></div>
       <div class="fl" data-in style="--d:590ms"><b>Pharmacy</b><span>Prescription medicines are sold and sent by our licensed pharmacy in HSR Layout, so you do not stock them.</span></div>
       <div class="fl" data-in style="--d:710ms"><b>Vet consults</b><span>Our consulting vet sees pets online when a skin problem needs treatment.</span></div>
     </div>
+  </div></div>
+</section>
+
+<section class="slide" id="s-shop" data-key="shop">
+  <div class="eb" data-in>One shop, many centres</div>
+  <h2 data-in style="--d:100ms">Every order comes to Mylopaws. The nearest centre serves it.</h2>
+  <div class="bd"><div class="plan">
+    <div data-in="fade" style="--d:200ms"><svg viewBox="0 0 1080 640" role="img" aria-label="Orders from the website, WhatsApp and the counter go to Mylopaws, which bills them and sends them to the nearest centre" font-family="Montserrat,sans-serif" font-weight="700" font-size="28" text-anchor="middle">
+      <g fill="none" stroke="#681947" stroke-width="8" class="fx"><path class="walk" d="M262 110C340 110 350 270 400 296"/><path class="walk" d="M262 320H396"/><path class="walk" d="M262 530C340 530 350 370 400 344"/></g>
+      <g class="fx b" fill="none" stroke="#e6dbe2" stroke-width="6"><path d="M690 296C750 270 750 110 812 110"/><path d="M690 344C750 370 750 530 812 530"/></g>
+      <path class="fx c walk" d="M692 320H808" fill="none" stroke="#1fbf79" stroke-width="10"/>
+      <g class="fx"><rect x="6" y="60" width="256" height="100" rx="50" fill="#a4eae6"/><text x="134" y="120" fill="#0d5450">Website</text>
+        <rect x="6" y="270" width="256" height="100" rx="50" fill="#a4eae6"/><text x="134" y="330" fill="#0d5450">WhatsApp</text>
+        <rect x="6" y="480" width="256" height="100" rx="50" fill="#a4eae6"/><text x="134" y="540" fill="#0d5450">Your counter</text></g>
+      <g class="fx b"><rect x="400" y="200" width="290" height="240" rx="34" fill="#681947"/><text x="545" y="272" fill="#fee46b" font-size="34">Mylopaws</text><text fill="#fff" font-size="26" font-weight="600"><tspan x="545" y="322">takes payment</tspan><tspan x="545" y="358">and bills the</tspan><tspan x="545" y="394">customer</tspan></text></g>
+      <g class="fx b"><rect x="812" y="60" width="262" height="100" rx="24" fill="#f0dbe6"/><text x="943" y="120" fill="#4a1032">Centre A</text><rect x="812" y="480" width="262" height="100" rx="24" fill="#f0dbe6"/><text x="943" y="540" fill="#4a1032">Centre C</text></g>
+      <g class="fx c"><rect x="812" y="244" width="262" height="152" rx="24" fill="#fee46b"/><text x="943" y="308" fill="#4a1032" font-size="32">Your centre</text><text x="943" y="352" fill="#4a1032" font-size="25" font-weight="600">serves this order</text></g>
+    </svg></div>
+    <div class="pts">
+      <div data-in style="--d:900ms"><b>One price everywhere</b><span>Customers see the same shop and pay the same on every channel.</span></div>
+      <div data-in style="--d:1050ms"><b>You earn on what you serve</b><span>Commission on counter sales and on website orders you pack.</span></div>
+      <div data-in style="--d:1200ms"><b>One supply line</b><span>All shop stock comes through Mylopaws, and stays ours until it sells.</span></div>
+      <p class="note" data-in style="--d:1400ms">Medicines are the exception. They go out only from our licensed pharmacy in HSR Layout.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-key="structure">
+  <div class="eb" data-in>How it is set up</div>
+  <h2 data-in style="--d:100ms">Two companies, one agreement</h2>
+  <div class="bd"><div class="two three">
+    <div class="card mag" data-in="left" style="--d:300ms"><h3>Mylopaws</h3><p class="sub">Prescom Technologies Private Limited</p><ul class="t">
+      <li>Owns the brand, website and customer data</li><li>Holds the supplier contracts and the pharmacy licence</li><li>Owns the shop stock and bills every shop order</li></ul></div>
+    <div class="mid" data-in="scale" style="--d:620ms"><b>Franchise agreement</b><span>Brand, area, stock, standards and exit in one document. No shares change hands.</span></div>
+    <div class="card y" data-in="left" style="--d:480ms"><h3>Your company</h3><p class="sub">An LLP or private limited company</p><ul class="t">
+      <li>Holds the lease, the team and the equipment</li><li>Bills customers for grooming and therapies</li><li>Holds our stock against a deposit, for a commission</li></ul></div>
   </div></div>
 </section>
 
@@ -389,10 +433,10 @@ body.P #s-close h2{font-size:106px}body.P .cta a{font-size:42px;padding:38px 54p
   <div class="eb" data-in>Setup cost</div>
   <h2 data-in style="--d:100ms">What it costs to open, line by line</h2>
   <div class="bd"><div class="cost">
-    <div><div class="huge" data-in="scale" style="--d:250ms">₹7–10<br>lakh</div>
-      <p class="lead" data-in style="--d:400ms;margin-top:28px">Includes three months of running costs, so you are not under pressure from day one.</p></div>
+    <div><div class="huge" data-in="scale" style="--d:250ms">₹15–20<br>lakh</div>
+      <p class="lead" data-in style="--d:400ms;margin-top:28px">₹15 lakh builds and stocks the centre. The rest covers your fee, opening and first three months.</p></div>
     <div><div class="bars" data-in="fade" style="--d:250ms" id="bars"></div>
-      <p class="note" data-in style="--d:900ms;margin-top:26px">Estimates, before you have a site. Bank finance may be available, including Mudra loans of up to ₹10 lakh without collateral for first-time borrowers who qualify.</p></div>
+      <p class="note" data-in style="--d:900ms;margin-top:26px">Estimates, before you have a site. Bank finance may be available, including Mudra loans of up to ₹10 lakh without collateral for borrowers who qualify.</p></div>
   </div></div>
 </section>
 
@@ -402,7 +446,7 @@ body.P #s-close h2{font-size:106px}body.P .cta a{font-size:42px;padding:38px 54p
   <div class="bd">
     <div class="terms">
       <div class="tm" data-in style="--d:250ms"><div class="v">₹1 lakh</div><div class="l">Franchise fee, plus GST</div><p>Covers training, launch support and your brand kit.</p></div>
-      <div class="tm" data-in style="--d:350ms"><div class="v">6%</div><div class="l">Royalty on services</div><p>On grooming and therapy bills. No royalty on shop sales.</p></div>
+      <div class="tm" data-in style="--d:350ms"><div class="v">6%</div><div class="l">Royalty on services</div><p>On grooming and therapy bills. Shop orders pay you a commission instead.</p></div>
       <div class="tm" data-in style="--d:450ms"><div class="v">2%</div><div class="l">Marketing contribution</div><p>Spent on ads that bring pets to centres.</p></div>
       <div class="tm" data-in style="--d:550ms"><div class="v">3 km</div><div class="l">Protected area</div><p>No other Mylopaws centre opens inside it while you meet the standards.</p></div>
       <div class="tm" data-in style="--d:650ms"><div class="v">5 years</div><div class="l">Agreement</div><p>Renewable, with clear exit terms on both sides.</p></div>
@@ -417,7 +461,7 @@ body.P #s-close h2{font-size:106px}body.P .cta a{font-size:42px;padding:38px 54p
   <h2 data-in style="--d:100ms">About 90 days from first chat to first groom</h2>
   <div class="bd"><div class="path" data-in="fade" style="--d:200ms"><i class="f"></i>
     <div class="st"><em>Week 1</em><h3>Meet</h3><p>A WhatsApp chat, then a visit to HSR Layout.</p></div>
-    <div class="st"><em>Weeks 2 to 3</em><h3>Decide</h3><p>See the numbers, agree the area, read the agreement with your own lawyer.</p></div>
+    <div class="st"><em>Weeks 2 to 3</em><h3>Decide</h3><p>See the numbers, agree the area, set up your company, and read the agreement with your own lawyer.</p></div>
     <div class="st"><em>Weeks 4 to 6</em><h3>Find a shop</h3><p>We check the site, the rent and the footfall with you.</p></div>
     <div class="st"><em>Weeks 6 to 10</em><h3>Build and train</h3><p>Fit-out and equipment, while you train on real pets at HSR.</p></div>
     <div class="st"><em>Weeks 11 to 13</em><h3>Open</h3><p>Soft launch, local ads, and our team beside you for the first week.</p></div>
@@ -459,13 +503,13 @@ body.P #s-close h2{font-size:106px}body.P .cta a{font-size:42px;padding:38px 54p
 {
 /* ── Edit these to update the deck ── */
 const THERAPIES=['Skin infection recovery','Tick and flea elimination','Deep odour control','Sensitive skin relief','Oatmeal skin relief','Skin relief and cooling','Neem therapy','Deep hydration','Hair fall and de-shed','Fur revival and shine','Herbal detox','Stress-free puppy grooming'];
-const COST=[['Equipment','tub, table, dryer, tools',2.1,2.5],['Interiors','plumbing, glass, signage',1.5,2.5],['Franchise fee','with GST',1.18,1.18],['Rent deposit','5 to 6 months',1,1.2],['Running costs','first 3 months',.75,1],['Opening stock','shop shelves',.5,.75],['Launch','ads and opening offers',.3,.5]]; // ₹ lakh, low and high
+const COST=[['Salon setup','grooming equipment, fit-out and lease',10,'₹10 lakh'],['Shop stock','a deposit, returned when the stock is',5,'₹5 lakh'],['Getting going','franchise fee, first 3 months, launch, buffer',5,'up to ₹5 lakh']]; // label, detail, ₹ lakh, text
 const A={consumable:120,fixed:10000,margin:.20,royalty:.08,gst:.18}; // calculator assumptions
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const inr=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
 $('#ther').innerHTML=THERAPIES.map(t=>`<div class="th">${t}</div>`).join('');
-$('#bars').innerHTML=COST.map((c,i)=>`<div class="br"><div>${c[0]}<small>${c[1]}</small></div><div class="tr" style="--w:${c[3]/2.5*66}%;--d:${i*110}ms"><i></i><b>₹${c[2]===c[3]?c[2]:c[2]+'–'+c[3]} lakh</b></div></div>`).join('');
+$('#bars').innerHTML=COST.map((c,i)=>`<div class="br"><div>${c[0]}<small>${c[1]}</small></div><div class="tr" style="--w:${c[2]/10*64}%;--d:${i*160}ms"><i></i><b>${c[3]}</b></div></div>`).join('');
 const PAW='<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="8.5" cy="17" rx="3.8" ry="5"/><ellipse cx="15.8" cy="10.5" rx="3.8" ry="5"/><ellipse cx="24.2" cy="10.5" rx="3.8" ry="5"/><ellipse cx="31.5" cy="17" rx="3.8" ry="5"/></svg>';
 /* 24 working days, Monday to Saturday, 55 groomings */
 $('#cal').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="h">${d}</div>`).join('')+[2,1,2,2,3,4,1,2,2,2,3,4,2,1,2,2,3,4,1,2,2,2,3,3].map(n=>`<div class="dy">${PAW.repeat(n)}</div>`).join('');
@@ -478,7 +522,7 @@ function calc(){
   $('#o-g').textContent=g;$('#o-b').textContent=inr(b);$('#o-r').textContent=inr(r);$('#o-s').textContent=inr(s);
   const rev=g*b,shop=s*A.margin,con=g*A.consumable,roy=rev*A.royalty*(1+A.gst),net=rev+shop-con-roy-r-A.fixed;
   $('#r-net').textContent=inr(net);$('#res').classList.toggle('neg',net<0);
-  $('#r-rows').innerHTML=[['Grooming and therapies',rev,1],['Shop margin',shop,1],['Rent',-r],['Power, water, helper',-A.fixed],['Consumables',-con],['Royalty, marketing, GST',-roy]].map(x=>`<div${x[2]?' class="in"':''}><span>${x[0]}</span><b>${inr(x[1])}</b></div>`).join('');
+  $('#r-rows').innerHTML=[['Grooming and therapies',rev,1],['Shop commission',shop,1],['Rent',-r],['Power, water, helper',-A.fixed],['Consumables',-con],['Royalty, marketing, GST',-roy]].map(x=>`<div${x[2]?' class="in"':''}><span>${x[0]}</span><b>${inr(x[1])}</b></div>`).join('');
 }
 f.forEach(k=>$('#c-'+k).addEventListener('input',calc));calc();
 
