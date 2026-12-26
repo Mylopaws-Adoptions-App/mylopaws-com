@@ -65,6 +65,15 @@ const nextConfig = {
       { source: '/wp-content/:path*', destination: '/', permanent: false },
     ];
   },
+  async rewrites() {
+    return {
+      // Franchise deck: one self-contained page in public/franchise/.
+      beforeFiles: [
+        { source: '/franchise', destination: '/franchise/index.html' },
+        { source: '/franchise/', destination: '/franchise/index.html' },
+      ],
+    };
+  },
   async headers() {
     return [
       {
