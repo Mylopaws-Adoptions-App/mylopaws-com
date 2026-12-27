@@ -4,6 +4,7 @@ import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Scripts } from '@/components/Scripts';
+import { VercelAnalytics } from '@/components/VercelAnalytics';
 import { CartProvider } from '@/components/shop/CartProvider';
 import { ConsentBanner } from '@/components/shop/ConsentBanner';
 import { JsonLd } from '@/components/Blocks';
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </CartProvider>
         <JsonLd data={[orgSchema, websiteSchema]} />
         <Scripts />
+        <VercelAnalytics />
       </body>
     </html>
   );

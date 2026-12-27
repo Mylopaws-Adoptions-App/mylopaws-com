@@ -1,6 +1,7 @@
 'use client';
 import { ANALYTICS } from './site';
 import { feedId } from './feed-id';
+import { track as vercelTrack } from '@vercel/analytics';
 /** Shop analytics. One call fans out to GA4 + Google Ads (gtag), Meta Pixel (if loaded after consent) and Clarity. Never throws. */
 
 type Params = Record<string, unknown>;
@@ -23,7 +24,16 @@ function gtag(...a: unknown[]) {
   (function (..._x: unknown[]) { window.dataLayer!.push(arguments); })(...a);
 }
 
+/** Shop funnel steps, also sent to Vercel Analytics. No names, phones, search text or order numbers. */
+const FUNNEL = new Set(['view_item', 'add_to_cart', 'view_cart', 'begin_checkout', 'add_payment_info', 'payment_dismissed', 'purchase']);
+function funnel(name: string, params: Params) {
+  if (!FUNNEL.has(name)) return;
+  const items = Array.isArray(params.items) ? (params.items as Item[]) : [];
+  vercelTrack(name, { value: typeof params.value === 'number' ? params.value : null, items: items.length, product: items.length === 1 ? items[0].item_name.slice(0, 120) : null });
+}
+
 export function track(name: string, params: Params = {}) {
+  try { funnel(name, params); } catch { /* analytics must never break the shop */ }
   try { gtag('event', name, params); } catch { /* analytics must never break the shop */ }
   try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch { /* ignore */ }
 }

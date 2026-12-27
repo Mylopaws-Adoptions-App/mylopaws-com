@@ -36,7 +36,7 @@ We share personal data only with service providers who help us run Mylopaws, and
 - Messaging: Twilio and Meta (WhatsApp, Instagram)
 - AI and voice assistants: our AI model provider (accessed through OpenRouter) and ElevenLabs
 - Invoicing and email: Zoho
-- Analytics and advertising: Google Analytics and Google Ads
+- Analytics and advertising: Google Analytics, Google Ads and Vercel Web Analytics (visit counts, without cookies)
 - Our drivers, specialists and delivery staff, for the booking or order they are handling
 
 We may also share data when the law requires it, or to protect the safety of a person or animal. We do not sell personal data.
