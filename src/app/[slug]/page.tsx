@@ -10,6 +10,7 @@ import { VetNote } from '@/components/Vet';
 import { THERAPIES, therapyBySlug, type Therapy } from '@/lib/therapies';
 import { TRAVEL, travelBySlug, type TravelService } from '@/lib/travel';
 import { allPosts, postBySlug, CATEGORIES, fmtDate, type Post } from '@/lib/posts';
+import { heroImage } from '@/lib/hero';
 import { SITE, COMPANY, CONTACT, DERMACARE_OFFER, bookLink } from '@/lib/site';
 import { THERAPY_COMMON_FAQ } from '@/lib/therapies';
 import { breadcrumbSchema, meta, serviceSchema } from '@/lib/seo';
@@ -283,7 +284,7 @@ function PostPage({ p }: { p: Post }) {
             {hasImage(p.image) && (
               <figure className="post-hero-img">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt={p.imageAlt ?? ''} width={1600} height={900} loading="eager" fetchPriority="high" draggable={false} />
+                <img {...heroImage(p.image!)} sizes="(max-width: 760px) calc(100vw - 32px), 720px" alt={p.imageAlt ?? ''} width={1600} height={900} loading="eager" fetchPriority="high" draggable={false} />
                 {p.imageCredit && (
                   <figcaption>Photo: {p.imageCreditUrl ? <a href={p.imageCreditUrl} target="_blank" rel="noopener">{p.imageCredit}</a> : p.imageCredit}</figcaption>
                 )}

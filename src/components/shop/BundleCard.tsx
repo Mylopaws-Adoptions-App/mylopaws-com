@@ -1,5 +1,6 @@
 'use client';
 
+import { ShopImg } from './ShopImg';
 import { inr } from '@/lib/shop-core';
 import { useCart } from './CartProvider';
 
@@ -14,7 +15,7 @@ export function BundleCard({ b }: { b: BundleView }) {
   const imgs = b.items.map((i) => i.img).filter(Boolean).slice(0, 4);
   return (
     <article className="bundle">
-      <div className="bundle-imgs">{imgs.map((s, n) => /* eslint-disable-next-line @next/next/no-img-element */ <img key={n} src={s} alt="" width={80} height={80} loading="lazy" />)}</div>
+      <div className="bundle-imgs">{imgs.map((s, n) => <ShopImg key={n} src={s} alt="" size={80} />)}</div>
       <h3>{b.title}</h3>
       {b.blurb && <p className="muted small">{b.blurb}</p>}
       <ul>{b.items.map((i) => <li key={i.title}>{i.qty} × {i.title}</li>)}</ul>

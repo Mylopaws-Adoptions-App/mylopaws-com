@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { DELIVERY_FEE, FREE_DELIVERY_MIN, inr, productPath, shopLink, vetLink } from '@/lib/shop-core';
 import { useCart, toItem, type CartLine } from './CartProvider';
+import { ShopImg } from './ShopImg';
 import { Quote, ShopApiError, loadRazorpay, shopApi } from './api';
 import { attribution, ecommerce, track, whatsappClick } from '@/lib/track';
 import { WhatsApp } from '../Icons';
@@ -211,7 +212,7 @@ export function CartView() {
             const bad = l.handle && unavailable.includes(l.handle);
             return (
               <li key={l.key} className={bad ? 'bad' : ''}>
-                {l.img ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={l.img} alt="" width={72} height={72} loading="lazy" /> : <span className="cl-noimg" />}
+                {l.img ? <ShopImg src={l.img} alt="" size={72} /> : <span className="cl-noimg" />}
                 <div className="cl-main">
                   {l.handle ? <Link href={productPath(l.handle)}>{l.title}</Link> : <span>{l.title}</span>}
                   {l.pack && <small>{l.pack}</small>}

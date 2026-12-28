@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Card, askLink, inr, productPath } from '@/lib/shop-core';
+import { ShopImg } from './ShopImg';
 import { useCart, toItem } from './CartProvider';
 import { ecommerce, track, whatsappClick } from '@/lib/track';
 import { logSearchClick } from '@/lib/shop-search';
@@ -17,8 +18,7 @@ export function ProductCard({ p, list }: { p: Card; list?: string }) {
         <span className="sp-img">
           {save >= 3 && <span className="sp-save">{save}% off</span>}
           {p.i && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.i} alt={p.t} loading="lazy" width={240} height={240} draggable={false} />
+            <ShopImg src={p.i} alt={p.t} size={240} sizes="(max-width: 760px) 45vw, 240px" />
           )}
         </span>
         <span className="sp-brand">{p.b ?? p.c}</span>

@@ -34,6 +34,7 @@ const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
+    minimumCacheTTL: 2678400, // product photos rarely change; keep resized copies for 31 days
     remotePatterns: [{ protocol: 'https', hostname: 'sbajixyhyyjpgkxrhltc.supabase.co', pathname: '/storage/v1/object/public/**' }],
   },
   async redirects() {

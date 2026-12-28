@@ -4,6 +4,11 @@
 @import '@fontsource/montserrat/latin-ext-700.css';
 @import '@fontsource/montserrat/latin-ext-800.css';
 
+/* The rupee sign is on almost every shop page. This 1-glyph file saves loading a whole extra font per weight for it. */
+@font-face { font-family: 'mont-rupee'; src: url('../fonts/montserrat-rupee.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+20B9; }
+/* Arial resized to Montserrat Regular's proportions, so text does not move when the real font arrives. */
+@font-face{font-family:mont-fallback;src:local("Arial");ascent-override:84.98%;descent-override:22.04%;line-gap-override:0.00%;size-adjust:113.90%}
+
 /* ── Mylopaws brand kit (UI Elements sheet): Montserrat · primary #681947 · secondary #A4EAE6 / #FEE46B / #1FBF79 ── */
 :root {
   --mag: #681947;
@@ -31,7 +36,7 @@
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(30, 20, 32, 0.04), 0 12px 32px -18px rgba(30, 20, 32, 0.28);
   --shadow-mag: 0 22px 44px -22px rgba(104, 25, 71, 0.55);
-  --font: var(--font-mont), 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  --font: var(--font-mont), 'mont-rupee', mont-fallback, 'Montserrat', 'Segoe UI', system-ui, sans-serif;
   --wrap: 1320px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }

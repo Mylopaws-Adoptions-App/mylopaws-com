@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Search } from '../Icons';
 import { Card, CONCERNS, imgSrc, inr, productPath } from '@/lib/shop-core';
+import { ShopImg } from './ShopImg';
 import { ProductCard } from './ProductCard';
 import { track } from '@/lib/track';
 import { logSearch } from '@/lib/shop-search';
@@ -173,8 +174,7 @@ export function ShopBrowser({ items, concernCounts }: { items: Card[]; concernCo
                 <>
                   {shown.slice(0, 5).map((p) => (
                     <Link key={p.h} href={productPath(p.h)} className="sb-item" role="option" aria-selected={false} onMouseDown={(e) => e.preventDefault()} onClick={() => track('search_suggestion_click', { search: q, item_id: p.h })}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={imgSrc(p.i)} alt="" width={44} height={44} loading="lazy" />
+                      <ShopImg src={imgSrc(p.i)} alt="" size={44} />
                       <span className="sb-t"><small>{p.b}</small>{p.t}</span>
                       {p.p ? <b>{inr(p.p)}</b> : null}
                     </Link>

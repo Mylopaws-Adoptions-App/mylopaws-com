@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ShopImg } from './ShopImg';
 
 export function Gallery({ images, alt }: { images: string[]; alt: string }) {
   const [i, setI] = useState(0);
@@ -8,15 +9,13 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
   return (
     <div className="gal">
       <div className="gal-main">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={images[i]} alt={alt} width={640} height={640} fetchPriority="high" draggable={false} />
+        <ShopImg key={images[i]} src={images[i]} alt={alt} size={640} sizes="(max-width: 860px) calc(100vw - 32px), 560px" main />
       </div>
       {images.length > 1 && (
         <div className="gal-thumbs">
           {images.map((src, n) => (
             <button key={src} type="button" aria-label={`Image ${n + 1}`} aria-pressed={n === i} onClick={() => setI(n)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" width={72} height={72} loading="lazy" draggable={false} />
+              <ShopImg src={src} alt="" size={72} />
             </button>
           ))}
         </div>

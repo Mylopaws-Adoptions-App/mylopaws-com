@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { HERO_WIDTHS, heroKey } from './hero-key.mjs';
 
 const BASE = (process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://sbajixyhyyjpgkxrhltc.supabase.co') + '/storage/v1/object/public/Image%20Assets/';
 const OUT = path.join(process.cwd(), 'public', 'images');
@@ -69,5 +70,30 @@ for (const [slug, urls] of Object.entries(BLOG)) {
     } catch (e) { console.warn('[assets] blog', slug, 'failed', u, '-', e.message); }
   }
   if (!done) fail++;
+}
+// Article hero photos: 16:9 WebP copies in phone-to-desktop widths, served from our own domain. Handles both Unsplash
+// photos and our own files; the page falls back to the original if a copy is missing (see src/lib/hero.ts).
+const HERO_OUT = path.join(OUT, 'hero');
+fs.mkdirSync(HERO_OUT, { recursive: true });
+const POSTS = path.join(process.cwd(), 'content', 'posts');
+const heroes = new Set(fs.readdirSync(POSTS).filter((f) => f.endsWith('.md')).map((f) => /^image:\s*["']?([^"'\n]+)/m.exec(fs.readFileSync(path.join(POSTS, f), 'utf8'))?.[1]?.trim()).filter(Boolean));
+for (const src of heroes) {
+  const key = heroKey(src);
+  const dest = (w) => path.join(HERO_OUT, `${key}-${w}.webp`);
+  if (HERO_WIDTHS.every((w) => fs.existsSync(dest(w)))) { ok++; continue; }
+  try {
+    let buf;
+    if (src.startsWith('http')) {
+      const res = await fetch(src, { signal: AbortSignal.timeout(60000), headers: { 'User-Agent': 'Mozilla/5.0 mylopaws-build' } });
+      if (!res.ok) throw new Error(`${res.status}`);
+      buf = Buffer.from(await res.arrayBuffer());
+    } else buf = fs.readFileSync(path.join(process.cwd(), 'public', src));
+    const sizes = [];
+    for (const w of HERO_WIDTHS) {
+      const out = await sharp(buf).rotate().resize({ width: w, height: Math.round((w * 9) / 16), fit: 'cover' }).webp({ quality: 70 }).toBuffer();
+      fs.writeFileSync(dest(w), out); sizes.push(`${w}w ${Math.round(out.length / 1024)}KB`);
+    }
+    ok++; console.log(`[assets] hero ${key}: ${Math.round(buf.length / 1024)}KB -> ${sizes.join(', ')}`);
+  } catch (e) { fail++; console.warn('[assets] hero', key, 'skipped -', e.message); }
 }
 console.log(`[assets] ${ok} ready, ${fail} skipped`);

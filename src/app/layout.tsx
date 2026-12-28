@@ -14,16 +14,11 @@ import { orgSchema, websiteSchema } from '@/lib/seo';
 // Latin Montserrat is self-hosted and preloaded with a size-matched fallback, so the headline does not jump when it loads.
 // Latin-ext (the rupee sign) still comes from @fontsource in globals.css.
 const mont = localFont({
-  src: [
-    { path: '../../node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: '../../node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2', weight: '500', style: 'normal' },
-    { path: '../../node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2', weight: '600', style: 'normal' },
-    { path: '../../node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2', weight: '700', style: 'normal' },
-    { path: '../../node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2', weight: '800', style: 'normal' },
-  ],
+  src: '../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2', // one variable file (40 KB) instead of five weights (94 KB)
+  weight: '100 900',
   variable: '--font-mont',
   display: 'swap',
-  adjustFontFallback: 'Arial',
+  adjustFontFallback: false, // the matched fallback is in globals.css; the automatic one is measured on the thinnest weight,
 });
 
 export const metadata: Metadata = {
