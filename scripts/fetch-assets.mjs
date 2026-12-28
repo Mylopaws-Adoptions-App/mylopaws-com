@@ -90,7 +90,11 @@ for (const src of heroes) {
     } else buf = fs.readFileSync(path.join(process.cwd(), 'public', src));
     const sizes = [];
     for (const w of HERO_WIDTHS) {
-      const out = await sharp(buf).rotate().resize({ width: w, height: Math.round((w * 9) / 16), fit: 'cover' }).webp({ quality: 70 }).toBuffer();
+      let out;
+      for (const quality of [70, 58, 46, 36]) { // busy photos (fur, grass) step down until they fit about 0.1 KB per pixel of width
+        out = await sharp(buf).rotate().resize({ width: w, height: Math.round((w * 9) / 16), fit: 'cover' }).webp({ quality }).toBuffer();
+        if (out.length <= w * 102) break;
+      }
       fs.writeFileSync(dest(w), out); sizes.push(`${w}w ${Math.round(out.length / 1024)}KB`);
     }
     ok++; console.log(`[assets] hero ${key}: ${Math.round(buf.length / 1024)}KB -> ${sizes.join(', ')}`);
