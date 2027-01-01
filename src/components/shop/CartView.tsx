@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { DELIVERY_FEE, FREE_DELIVERY_MIN, inr, productPath, shopLink, vetLink } from '@/lib/shop-core';
+import { DELIVERY_FEE, FREE_DELIVERY_MIN, PICKUP_MIN, inr, productPath, shopLink, vetLink } from '@/lib/shop-core';
 import { useCart, toItem, type CartLine } from './CartProvider';
 import { ShopImg } from './ShopImg';
 import { Quote, ShopApiError, loadRazorpay, shopApi } from './api';
@@ -11,7 +11,7 @@ import { attribution, ecommerce, track, whatsappClick } from '@/lib/track';
 import { WhatsApp } from '../Icons';
 
 type Fulfil = 'delivery' | 'pickup';
-type Cfg = { delivery: { fee: number; free_min: number; window: string; pickup_enabled: boolean }; next_run_label: string; support_whatsapp: string };
+type Cfg = { delivery: { fee: number; free_min: number; window: string; pickup_enabled: boolean; pickup_min?: number }; next_run_label: string; support_whatsapp: string };
 
 const fileB64 = (f: File) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] ?? ''); r.onerror = () => rej(new Error('read')); r.readAsDataURL(f); });
 
@@ -23,7 +23,7 @@ export function CartView() {
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  const [fulfil, setFulfil] = useState<Fulfil>('delivery');
+  const [fulPick, setFulfil] = useState<Fulfil>('delivery');
   const [f, setF] = useState({ name: '', phone: '', email: '', line1: '', landmark: '', pincode: '', city: '', state: '' });
   const [consent, setConsent] = useState(false);
   const [rx, setRx] = useState<{ id: string; name: string } | null>(null);
@@ -98,6 +98,9 @@ export function CartView() {
 
   const needsRx = quote?.needs_rx ?? lines.some((l) => l.rx);
   const subtotal = quote?.subtotal ?? lines.reduce((s, l) => s + l.price * l.qty, 0);
+  const pickupMin = cfg?.delivery.pickup_min ?? PICKUP_MIN;
+  const pickupOk = subtotal >= pickupMin;
+  const fulfil: Fulfil = fulPick === 'pickup' && !pickupOk ? 'delivery' : fulPick; // below the minimum, pickup falls back to delivery
   const freeMin = cfg?.delivery.free_min ?? FREE_DELIVERY_MIN;
   // e-book only: nothing to ship. Adoption Kits: free delivery across India (the server quote is authoritative).
   const digitalOnly = quote?.digital_only ?? (lines.length > 0 && lines.every((l) => l.category === 'Books & Guides'));
@@ -250,7 +253,7 @@ export function CartView() {
           {allIndia && <p className="muted small">{hasKit ? 'Delivery across India is included in the Adoption Kit price.' : 'We ship across India.'} Bangalore orders can also pick up from our HSR Layout store.</p>}
           <div className="seg" role="radiogroup" aria-label="Delivery or pickup">
             <button type="button" role="radio" aria-checked={fulfil === 'delivery'} onClick={() => setFulfil('delivery')}><b>Deliver to me</b><small>{cfg ? `Arrives ${cfg.next_run_label}, ${cfg.delivery.window}` : 'Arrives in 1–3 days by Delhivery'}</small></button>
-            {(cfg?.delivery.pickup_enabled ?? true) && <button type="button" role="radio" aria-checked={fulfil === 'pickup'} onClick={() => { setFulfil('pickup'); track('pickup_selected'); }}><b>Free pickup</b><small>HSR Layout store</small></button>}
+            {(cfg?.delivery.pickup_enabled ?? true) && <button type="button" role="radio" aria-checked={fulfil === 'pickup'} disabled={!pickupOk} onClick={() => { setFulfil('pickup'); track('pickup_selected'); }}><b>Free pickup</b><small>{pickupOk ? 'HSR Layout store' : `For orders of ${inr(pickupMin)} or more`}</small></button>}
           </div>
           {fulfil === 'delivery' ? (
             <>

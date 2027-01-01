@@ -34,7 +34,7 @@ export default async function Collection({ params }: { params: Promise<Params> }
       <PageHero sol="shopping" crumbs={[{ href: '/shopping/', label: 'Shopping' }, { label: c.h1 }]} eyebrow="Mylopaws Shopping" title={<>{c.h1}</>} lead={c.blurb} />
       <section className="section tight">
         <div className="wrap">
-          <p className="muted small">{items.length} products. Free delivery over ₹3,000 across Bangalore, free pickup from HSR Layout. {items.some(isRx) && 'Prescription medicines need a vet prescription at checkout.'}</p>
+          <p className="muted small">{items.length} products. Free delivery over ₹3,000 across Bangalore, free pickup from HSR Layout on orders of ₹250 or more. {items.some(isRx) && 'Prescription medicines need a vet prescription at checkout.'}</p>
           <div className="sp-grid">{cards.slice(0, 96).map((p) => <ProductCard key={p.h} p={p} list={c.h1} />)}</div>
           {cards.length > 96 && <p className="more-row"><Link className="btn btn-ghost" href="/shopping/#catalogue">Browse all in the shop</Link></p>}
           <div className="chiprow wrapchips" style={{ marginTop: 32 }}>

@@ -108,6 +108,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 <b>Pick up today at Mylopaws, HSR Layout</b>
                 <address>{CONTACT.address.street}, {CONTACT.address.locality} {CONTACT.address.postalCode}</address>
                 <a href={`https://www.google.com/maps/search/?api=1&query=${CONTACT.address.lat},${CONTACT.address.lng}`} rel="noopener" target="_blank">Open in Google Maps</a>
+                <span className="muted small">For orders of ₹250 or more</span>
               </div>
             )}
             {digital ? (
@@ -126,7 +127,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             ) : (
             <ul className="trust">
               <li>Free delivery over ₹3,000 across Bangalore, otherwise ₹100</li>
-              <li>Free pickup from our HSR Layout store</li>
+              <li>Free pickup from our HSR Layout store on orders of ₹250 or more</li>
               <li>Genuine products, packed by the Mylopaws team</li>
               <li>Order updates on WhatsApp, no login needed</li>
             </ul>

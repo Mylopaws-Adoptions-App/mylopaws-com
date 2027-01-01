@@ -1,5 +1,6 @@
 import { feedId } from '@/lib/feed-id';
 import { merchantItems, priceTags } from '@/lib/shop';
+import { PICKUP_MIN } from '@/lib/shop-core';
 import { SITE } from '@/lib/site';
 
 /**
@@ -23,8 +24,8 @@ export async function GET() {
     `<g:id>${esc(feedId(p.handle))}</g:id>`,
     ...priceTags(p),
     '<g:availability>in_stock</g:availability>',
-    '<g:pickup_method>buy</g:pickup_method>',
-    '<g:pickup_sla>same_day</g:pickup_sla>',
+    // online pickup orders start at PICKUP_MIN; cheaper items are shown as in store only
+    ...(Number(p.mylopaws_price ?? p.price) >= PICKUP_MIN ? ['<g:pickup_method>buy</g:pickup_method>', '<g:pickup_sla>same_day</g:pickup_sla>'] : []),
     '</item>',
   ].join('\n'));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

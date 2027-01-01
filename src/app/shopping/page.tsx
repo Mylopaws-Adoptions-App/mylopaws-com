@@ -56,7 +56,7 @@ export default async function ShoppingPage() {
         crumbs={[{ label: 'Shopping' }]}
         eyebrow="Mylopaws Shopping"
         title={<>Everything your pet needs, <em>delivered.</em></>}
-        lead="Food and treats, grooming, hygiene, tick and flea care, supplements and vet medicines from brands you trust. Free delivery over ₹3,000 across Bangalore, or free pickup from HSR Layout."
+        lead="Food and treats, grooming, hygiene, tick and flea care, supplements and vet medicines from brands you trust. Free delivery over ₹3,000 across Bangalore, or free pickup from HSR Layout on orders of ₹250 or more."
       >
         <div className="btn-row">
           <a className="btn btn-primary" href="#catalogue">Shop now <Arrow /></a>
@@ -69,7 +69,7 @@ export default async function ShoppingPage() {
         <h2 className="sr-only">Why shop with Mylopaws</h2>
         <div className="wrap trustrow">
           <div><b>Free delivery over ₹3,000</b><span>₹100 below that, across Bangalore</span></div>
-          <div><b>Free HSR Layout pickup</b><span>Collect when we message you</span></div>
+          <div><b>Free HSR Layout pickup</b><span>On orders of ₹250 or more</span></div>
           <div><b>Vet-checked prescriptions</b><span>Upload before you pay</span></div>
           <div><b>Secure checkout</b><span>UPI, cards, netbanking via Razorpay</span></div>
         </div>

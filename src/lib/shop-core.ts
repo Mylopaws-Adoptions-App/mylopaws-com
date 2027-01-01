@@ -146,6 +146,8 @@ export const brandList = (items: ShopProduct[]) => {
 
 export const FREE_DELIVERY_MIN = 3000;
 export const DELIVERY_FEE = 100;
+/** Smallest order we accept for free store pickup (live value: app_config.shop_delivery.pickup_min). */
+export const PICKUP_MIN = 250;
 /** Vet consults are booked through the main Mylopaws line, never Dr Amrita's own number. */
 export const VET_WHATSAPP = SHOP_WHATSAPP;
 export const shopLink = (text: string) => waLink(SHOP_WHATSAPP, text);
