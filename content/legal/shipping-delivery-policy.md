@@ -36,7 +36,7 @@ Please keep your phone handy on the delivery day; the Delhivery delivery person 
 
 ## Free store pickup
 
-You can collect your order free of charge from our store in HSR Layout (764/A, 22nd Cross, Parangipalya Main Road, 2nd Sector, HSR Layout, Bengaluru 560102). We message you when it is ready.
+You can collect orders of ₹250 or more free of charge from our store in HSR Layout (764/A, 22nd Cross, Parangipalya Main Road, 2nd Sector, HSR Layout, Bengaluru 560102). We message you when it is ready.
 
 ## Prescription medicines
 
